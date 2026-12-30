@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Alat Villa Siap Tamu</title>
+<meta name="claude:search" content="A phone-friendly prospecting tool for someone selling digital services to small villas. It keeps a list of villas with contact status, a five-minute online presence check that writes a short opening message, follow-up reminders, an offer suggestion, a deeper checklist with a report, a detailed work plan once the owner agrees, ready-to-send messages and one QR card per room. Teal and mango look with a fishing boat; a small CRM and audit checklist.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Philosopher:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08262c);--ink:light-dark(#0b3038,#eefaf8);--soft:light-dark(#45636a,#a9c8ca);--line:light-dark(#cfdfe0,#24525b);--tint:light-dark(#fff1dc,#0d3a43);--sea:#0d4a55;--deep:#08343d;--coral:#ff6b4a;--mango:#ffc163;--teal:light-dark(#0f7f86,#54c3c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Philosopher,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(32px,6vw,46px)}h2{font-size:clamp(27px,4.6vw,36px)}h3{font-size:22px}p{margin:8px 0 0;max-width:64ch}
+.w{padding:clamp(28px,5vw,56px) max(5vw,16px)}.in{max-width:920px;margin:auto}.s{color:var(--soft);font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+input:not([type=radio],[type=checkbox]),select,textarea{width:100%;min-height:50px;border:1px solid var(--soft);border-radius:10px;padding:10px 12px;background:var(--bg)}label.k{display:grid;gap:6px;font-weight:500}
+.b{min-height:50px;padding:11px 20px;border:0;border-radius:99px;background:var(--coral);color:#2a0b03;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}.b:disabled{opacity:.45;cursor:not-allowed}.g{background:none;border:1.5px solid currentColor;color:inherit}
+.r{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}:focus-visible{outline:3px solid var(--mango);outline-offset:2px}[hidden]{display:none!important}
+.dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.ps{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 0;max-width:none;font-size:16.5px}
+.pesan{background:#d9f7cf;color:#10240c;border-radius:14px 14px 14px 3px;padding:16px}
+@media(max-width:600px){.dua{grid-template-columns:minmax(0,1fr)}.r .b{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;gap:6px;padding:4px max(5vw,16px)}nav a{color:#fff;text-decoration:none;padding:12px 12px 9px;border-bottom:3px solid transparent;font-weight:500}nav a:first-child{margin-left:-12px}nav a[aria-current]{border-color:var(--mango)}
+</style>
+<nav><a href="#daftar">Daftar villa</a></nav>
+
+<style>#btr{background:#a92c1b;color:#fff}@media(min-height:600px){#btr{position:sticky;top:52px;z-index:4}}#btr .w{padding-block:18px}#btr .g{border-color:#fff;color:#fff}#btr .b{min-height:46px}#kbr{background:var(--mango);color:#3b2300;margin:0;max-width:none;padding:12px max(5vw,16px);font-weight:700}.gl{color:light-dark(#b3341a,#ff9d84);font-weight:700;font-size:16px}#rsk{border:2px solid #a92c1b;border-radius:14px;padding:16px;margin-top:18px}#rsk ul{margin:8px 0 0;padding-left:20px}</style>
+<div id="btr" role="alert" hidden><div class="w"><div class="in"><h2 id="btj"></h2><p id="btp"></p><div class="r"><button class="b" type="button" id="bt2">Simpan keduanya</button><button class="b g" type="button" id="btm">Pakai isi tab ini</button><button class="b g" type="button" id="btl">Pakai isi tab lain</button></div></div></div></div>
+<p id="kbr" role="status" hidden></p>
+<main id="v-daftar">
+<style>
+.laut{background:#ffd489;color:#4a1426;position:relative;overflow:hidden}.laut .w{padding-bottom:0}.laut svg{display:block;width:100%;height:clamp(150px,24vw,230px)}
+#ring{background:var(--sea);color:#fff;padding:0 max(5vw,16px) 22px}#ring .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#ring button{background:#ffffff14;border:2px solid transparent;border-radius:12px;color:#fff;text-align:left;padding:10px 12px;cursor:pointer;line-height:1.2;font-size:15.5px}#ring b{display:block;font:700 32px/1.1 Philosopher,serif}#ring [aria-pressed=true]{border-color:var(--mango);background:#ffffff26}
+#tambah{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+#dft{list-style:none;margin:26px 0 0;padding:0}#dft li{border-top:1px solid var(--line)}#dft li:last-child{border-bottom:1px solid var(--line)}
+#dft button{width:100%;background:none;border:0;padding:16px 0;text-align:left;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center}#dft b{font-size:19px;overflow-wrap:anywhere}#dft small{font-size:15.5px;color:var(--soft);grid-column:1}#dft em{font-style:normal;font-weight:700;font-size:15px;grid-row:1/3;grid-column:2;padding:6px 12px;border-radius:99px;background:var(--tint)}#dft em.p{background:var(--coral);color:#2a0b03}
+#ksg{background:var(--tint);border-radius:16px;padding:24px;margin-top:26px}#ksg ol{margin:12px 0 0;padding-left:22px}#pring{color:#b3341a;font-weight:700}@media(prefers-color-scheme:dark){#pring{color:#ff9d84}}:root[data-theme=light] #pring{color:#b3341a}:root[data-theme=dark] #pring{color:#ff9d84}
+summary{cursor:pointer;padding:14px 0;font-weight:700}
+@media(max-width:600px){#ring .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="laut"><div class="w"><div class="in"><h1>Lempar umpan, lalu dalami yang tertarik</h1><p id="hari">Cek villa 5 menit, kirim pesan singkat, tunggu balasan.</p></div></div>
+<svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Perahu nelayan melempar umpan ke laut, ikan mendekat"><path d="M0 108q150-16 300 0t300 0 300 0 300 0v122H0z" fill="#2b7580"/><path d="M0 134q150-16 300 0t300 0 300 0 300 0v96H0z" fill="#0d4a55"/><path d="M430 84h210l-34 44H470z" fill="#5a2430"/><path d="M430 84h210l-8 11H439z" fill="#ff6b4a"/><path d="M402 110q130 42 268 0" fill="none" stroke="#4a1426" stroke-width="7" stroke-linecap="round"/><circle cx="556" cy="34" r="13" fill="#7a3a2c"/><path d="M536 28q20-18 42 0l8 5h-58z" fill="#e8a23c"/><path d="M540 84q-4-36 16-38 20 2 16 38z" fill="#0f7f86"/><path d="M566 62L676 22" stroke="#4a1426" stroke-width="5" stroke-linecap="round"/><path d="M676 22q24 60 24 152" fill="none" stroke="#fff6e8" stroke-width="2.5"/><circle cx="699" cy="112" r="8" fill="#ff6b4a"/><path d="M700 174v12q0 12-10 12t-10-10" fill="none" stroke="#fff6e8" stroke-width="4" stroke-linecap="round"/><g fill="#ffc163"><path d="M742 186q34-28 74 0-40 28-74 0z"/><path d="M808 186l26-18v36z"/></g><circle cx="760" cy="182" r="3.5" fill="#08343d"/><g fill="#54a5a8"><path d="M330 196q24-18 50 0-26 18-50 0z"/><path d="M335 196l-18-12v24z"/><path d="M900 160q20-14 42 0-22 14-42 0z"/><path d="M937 160l15-10v20z"/></g></svg></header>
+<div id="ring"><div class="in" role="group" aria-label="Saring menurut status"></div></div>
+<section class="w"><div class="in"><form id="tambah"><label class="k">Nama villa atau penginapan<input id="namabaru" maxlength="70" autocomplete="off"></label><button class="b">Tambah</button></form><p id="pring" role="alert" hidden></p>
+<p class="s" id="simpan" role="status">Membuka daftar…</p><div id="ksg" hidden><h2>Daftar masih kosong</h2><ol><li>Tulis nama satu villa, lalu tekan Tambah.</li><li>Jawab pertanyaan singkatnya sambil membuka tombol pencariannya.</li><li>Salin pesannya dan kirim lewat WhatsApp.</li></ol><div class="r"><button class="b g" type="button" id="contoh">Coba dengan villa contoh</button></div></div><div id="rsk" hidden><b>Ada data yang tidak bisa dibuka</b><ul id="rsl"></ul><p class="s">Datanya tidak dihapus dan tidak diubah.</p><div class="r"><button class="b g" type="button" id="rsb">Salin data bermasalah</button></div></div><ul id="dft"></ul>
+<details style="margin-top:22px"><summary>Cadangan daftar</summary><p class="s">Salin daftar lalu simpan di catatan Anda. Untuk mengembalikannya, tempel di kotak ini.</p><div class="r"><button class="b g" type="button" id="cad">Salin cadangan</button></div><label class="k" style="margin-top:16px">Tempel cadangan<textarea id="tempel" rows="3"></textarea></label><div class="r"><button class="b g" type="button" id="pulih">Kembalikan daftar</button></div><p id="hsl" role="status"></p></details></div></section>
+</main>
+
+<main id="v-cek" hidden>
+<style>
+.kp{background:var(--sea);color:#fff}.kp .w{padding-block:22px 26px}.kp a{color:#fff;display:inline-block;padding:10px 0}.kp p{color:#d5ecec}
+.lj{background:var(--mango);color:#3b2300}.lj .w{padding-block:22px}.lj .g{border-color:#3b2300}
+.tny{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0}.tny legend{float:left;width:100%;font-weight:700;font-size:18px;padding:0}.tny legend+*{clear:both}.tny p{margin:2px 0 0}
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.pl label{position:relative;cursor:pointer}.pl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.pl span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px;border:1.5px solid var(--line);border-radius:10px;font-weight:500;line-height:1.15;font-size:16px}
+.pl input:checked+span{background:var(--soft);border-color:var(--soft);color:var(--bg);font-weight:700}.pl .y input:checked+span{background:#0f7f86;border-color:#0f7f86;color:#fff}.pl .t input:checked+span{background:var(--coral);border-color:var(--coral);color:#2a0b03}.pl input:focus-visible+span{outline:3px solid var(--mango);outline-offset:2px}
+.cr{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cr a{min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:99px;background:var(--tint);color:var(--ink);font-weight:700;font-size:16px}
+.tm{background:var(--tint)}.lp{background:var(--bg);color:var(--ink);border-radius:14px;padding:20px}
+.bg{margin-top:30px}.bg h3{margin-bottom:10px}
+.rk{margin:16px 0 0;padding-left:26px}.rk li{padding:8px 0 8px 4px}.rk li::marker{font-weight:700}.rk span{display:block}
+.ct{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;align-items:start}input[type=checkbox]{width:24px;min-height:24px;height:24px;margin:0;padding:0;accent-color:#0f7f86}.ct:has(:checked) span{color:var(--soft)}
+.kj{border-top:2px solid var(--ink);margin-top:36px;padding-top:18px}.kj h4{margin:20px 0 6px;font-size:17px}.kj ul{margin:6px 0 0;padding-left:20px}.di{display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr);gap:6px 16px;margin:12px 0 0}.di dt{color:var(--soft)}.di dd{margin:0;overflow-wrap:anywhere}#tins{width:100%;font:inherit;font-size:16px}#pins{font-weight:700;margin-top:12px}#pins:empty{display:none}
+</style>
+<div class="kp"><div class="w"><div class="in"><a href="#daftar">Kembali ke daftar</a><h1 id="cnama"></h1><p id="cst"></p></div></div></div>
+<div class="lj"><div class="w"><div class="in" id="lanjut"></div></div></div>
+<div id="isi"></div>
+<section class="w"><div class="in"><details id="dtl"><summary>Data villa</summary><div class="dua"><label class="k">Nama<input id="e-nama" maxlength="70"></label><label class="k">Lokasi<input id="e-lokasi" maxlength="60" placeholder="Misalnya Tanjung, Lombok Utara"></label><label class="k">Nomor WA (boleh kosong)<input id="e-wa" inputmode="tel" maxlength="20" placeholder="0812…" aria-describedby="wah"><span id="wah" class="gl" hidden>Nomor ini belum benar. Tulis seperti 08…, 628…, atau +628….</span></label><label class="k">Alamat web (boleh kosong)<input id="e-web" inputmode="url" autocapitalize="off" maxlength="120"></label><label class="k">Keunggulan<input id="e-unggul" maxlength="80" placeholder="Misalnya dekat pantai"></label><label class="k">Status<select id="e-status"></select></label></div><label class="k" style="margin-top:16px">Catatan<textarea id="e-catatan" rows="3" maxlength="1000"></textarea></label><div class="r"><button class="b g" type="button" id="hapus">Hapus villa ini</button></div></details></div></section>
+</main>
+
+<main id="v-teks" hidden><style>#tks article{border-top:1px solid var(--line);padding:24px 0}.bh{display:inline-flex;gap:6px;margin-top:14px}.bh button{min-height:44px;padding:6px 16px;border-radius:99px;border:1px solid var(--soft);background:none;cursor:pointer;font-weight:500}.bh [aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea);font-weight:700}</style>
+<div class="kp"><div class="w"><div class="in"><a href="#cek" class="kv">Kembali ke villa</a><h1>Pesan siap kirim</h1><p>Ganti tulisan dalam kurung siku sebelum dikirim.</p></div></div></div>
+<section class="w" style="padding-top:12px"><div class="in" id="tks"></div></section></main>
+
+<main id="v-kartu" hidden><style>#gk{width:100%;max-width:400px;border-radius:14px;display:block;box-shadow:0 14px 34px #0003;margin:auto}#v-kartu .dua{gap:36px;align-items:start}#v-kartu .is{display:grid;gap:16px}</style>
+<div class="kp"><div class="w"><div class="in"><a href="#cek" class="kv">Kembali ke villa</a><h1>Buat kartu QR kamar</h1><p>Satu kartu untuk tiap kamar. Saat tamu scan, nomor kamarnya sudah terisi.</p></div></div></div>
+<section class="w"><div class="in"><div class="dua" style="margin:0"><div class="is"><label class="k">Nama di kartu<input id="nama" maxlength="60"></label><label class="k">Alamat web atau Panduan Tamu<input id="web" inputmode="url" autocapitalize="off" placeholder="https://namavilla.com"></label><label class="k">Kamar, pisahkan dengan koma<input id="kmr" maxlength="300" placeholder="1, 2, 3"></label><label class="k">Nama WiFi<input id="ssid" autocapitalize="off"></label><label class="k">Password WiFi<input id="sandi" autocomplete="off" autocapitalize="off"></label><p class="s" style="margin:0">Password hanya masuk ke gambar kartu dan tidak disimpan.</p></div>
+<div><label class="k" id="lk" style="margin-bottom:16px">Lihat kartu kamar<select id="lkmr"></select></label><img id="gk" alt="Kartu kamar dengan QR Panduan Tamu dan WiFi"><p id="gt" role="status"></p><div class="r"><button class="b" type="button" id="undh">Unduh kartu ini</button><span id="lbr" style="display:contents"></span></div><p class="s">Lembar cetak berukuran A4, isi 4 kartu A6. Coba scan dengan HP sebelum dicetak banyak.</p></div></div></div></section></main>
+
+<style>dialog{border:0;border-radius:18px;padding:26px;max-width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#041a1fb3}</style>
+<dialog id="dlg" aria-labelledby="dj"><h3 id="dj"></h3><p id="dp"></p><div class="r"><button class="b" type="button" id="dy"></button><button class="b g" type="button" id="dn">Batal</button></div></dialog>
+
+<script src="qrcode.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* ---------- ISI: ubah kata-kata di sini ---------- */
+const TUNGGU=4; // hari menunggu balasan
+const ST={cek:'Belum dikirim',kirim:'Menunggu balasan',susul:'Menunggu, sudah disusul',tertarik:'Tertarik',klien:'Klien, sedang dikerjakan',beres:'Selesai dikerjakan',diam:'Berhenti, tidak dibalas',tolak:'Menolak, jangan dihubungi'};
+const KL=[['Belum dikirim',['cek']],['Menunggu balasan',['kirim','susul']],['Tertarik dan klien',['tertarik','klien']],['Selesai',['beres','diam','tolak']]];
+const g=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
+// kunci, pertanyaan, petunjuk, tombol pencarian, temuan bila "Tidak", pujian bila "Ya", syarat
+const U=[
+['maps','Muncul di Google Maps?','Cocokkan foto dan lokasinya, bukan hanya namanya.',n=>[['Buka Maps','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n)]],'Saat saya cari di Google Maps, {n} belum muncul. Padahal banyak tamu mencari penginapan dari sana.','{n} mudah ditemukan di Google Maps.'],
+['web','Punya web yang bisa dibuka di HP?','Halaman Instagram atau Facebook tidak dihitung sebagai web.',n=>[['Cari di Google',g(n)]],'Saya belum menemukan web {n} yang bisa dibuka di HP. Tamu yang ingin tahu kamar dan harganya jadi harus bertanya dulu.','Web {n} bisa dibuka di HP.'],
+['tampil','Webnya enak dilihat dan mudah dipakai di HP?','Pilih Tidak kalau tulisannya kecil, fotonya pecah, atau tombolnya susah ditemukan.',()=>[],'Web {n} masih bisa dibuat lebih nyaman di HP, supaya foto kamar dan cara pesannya cepat ditemukan.','Web {n} enak dilihat di HP.','web'],
+['telp','Di Maps ada nomor telepon dan link web?','Tekan nomornya untuk memastikan formatnya benar.',()=>[],'Di Google Maps, nomor telepon atau link webnya belum lengkap, jadi tamu susah menghubungi langsung.','Kontak {n} di Google Maps sudah lengkap.','maps'],
+['pesan','Di webnya, tamu bisa pesan langsung lewat WA?','Cari tombol atau link WhatsApp di web.',()=>[],'Di webnya belum ada tombol WhatsApp, jadi tamu tidak bisa langsung bertanya kamar kosong.','Tamu sudah bisa bertanya langsung lewat WhatsApp dari webnya.','web'],
+['ota','Ada di Airbnb, Booking.com, atau Agoda?','Airbnb sering tidak menampilkan nama villa. Cocokkan fotonya, atau pilih Belum yakin.',n=>[['Airbnb',g(n+' airbnb')],['Booking.com',g(n+' booking.com')],['Agoda',g(n+' agoda')]],'Saya belum menemukan {n} di Airbnb, Booking.com, atau Agoda.','{n} sudah bisa dipesan lewat aplikasi booking.'],
+['ulas','Ulasan terbaru di Maps dibalas?','Lihat 5 ulasan paling baru. Kalau belum ada ulasan, pilih Belum yakin.',()=>[],'Beberapa ulasan terbaru di Google Maps belum dibalas. Calon tamu biasanya ikut membaca balasannya.','Ulasan tamu di Google Maps dibalas dengan baik.','maps']];
+// bagian, syarat, [pertanyaan, petunjuk, temuan, saran]
+const D={
+maps:['Google Maps','maps',[
+['Pin tepat di pintu masuk','Coba rute ke sana dan lihat di mana berhentinya.','Titik di Google Maps belum tepat di pintu masuk','Geser titiknya ke gerbang supaya tamu dan sopir tidak salah jalan'],
+['Foto cukup dan masih sesuai','Tampak depan, tiap kamar, kamar mandi, kolam, sarapan.','Foto di Google Maps masih kurang atau sudah lama','Tambah minimal 10 foto baru yang terang'],
+['Fasilitas tertulis benar','AC, WiFi, parkir, kolam, sarapan.','Daftar fasilitas di Google Maps belum lengkap','Lengkapi fasilitas di profil'],
+['Nama sama dengan papan nama','Tanpa tambahan seperti "murah" atau "terbaik".','Nama di Google Maps berbeda dengan papan nama','Samakan namanya di semua tempat'],
+['Ada ulasan dalam 3 bulan terakhir','Urutkan ulasan dari yang terbaru.','Belum ada ulasan baru dalam 3 bulan terakhir','Siapkan pesan singkat untuk meminta ulasan jujur saat check-out']]],
+web:['Isi web','web',[
+['Cepat terbuka pakai data HP','Matikan WiFi. Hitung, sebaiknya di bawah 5 detik.','Web lambat terbuka di HP','Perkecil ukuran foto dan ringankan halamannya'],
+['Foto tiap kamar jelas','Tamu bisa membedakan kamar satu dengan lainnya.','Foto kamar di web kurang jelas','Pasang 3 sampai 5 foto terang untuk tiap kamar'],
+['Harga atau cara tanya harga jelas','Tamu tahu harus menekan apa.','Tamu sulit mengetahui harga di web','Tulis harga mulai dari, atau pasang tombol tanya harga'],
+['Bahasa Inggris enak dibaca','Baca keras-keras. Perhatikan kalimat hasil terjemahan mesin.','Bahasa Inggris di web masih perlu dirapikan','Perbaiki teksnya dan sediakan dua bahasa'],
+['Lokasi dan jarak dijelaskan','Jarak ke pantai, pelabuhan, dan bandara.','Web belum menjelaskan jarak ke tempat penting','Tambahkan waktu tempuh ke pantai, pelabuhan, dan bandara']]],
+ota:['Aplikasi booking','ota',[
+['Foto pertama menarik','Bandingkan dengan 5 penginapan di sekitarnya.','Foto pertama di aplikasi booking kurang menonjol','Ganti dengan foto terbaik, misalnya kolam atau pemandangan'],
+['Judul menyebut keunggulan','Misalnya dekat pantai atau ada kolam pribadi.','Judul di aplikasi booking belum menyebut keunggulan','Tulis satu keunggulan utama di judul'],
+['Keterangan kamar lengkap','Jenis kasur, jumlah tamu, sarapan, jam check-in.','Keterangan kamar di aplikasi booking belum lengkap','Lengkapi kasur, jumlah tamu, sarapan, dan aturan'],
+['Isinya sama di semua aplikasi','Cek fasilitas dan foto di tiap aplikasi.','Keterangan antar aplikasi booking berbeda','Samakan foto, fasilitas, dan aturan di semua aplikasi']]],
+tamu:['Tanya ke pemilik','',[
+['Tamu punya panduan di kamar','WiFi, jam sarapan, cara pakai AC.','Tamu belum punya panduan di kamar','Pasang kartu QR berisi panduan dan WiFi'],
+['Balasan chat bahasa Inggris siap','Tanya siapa yang membalas dan berapa lama.','Balasan chat untuk tamu asing belum disiapkan','Siapkan balasan dua bahasa untuk pertanyaan yang sering muncul'],
+['Kalender semua aplikasi dicatat di satu tempat','Tanya apakah pernah dobel booking.','Kalender pemesanan belum dicatat di satu tempat','Pakai satu kalender induk untuk semua pesanan']]]};
+// judul, kapan dipakai, isi Indonesia, isi Inggris
+const TK=[
+['Ke pemilik: minta izin mengelola Google Maps','Kirim sebelum mulai bekerja. Kalimat di dalamnya adalah balasan dari pemilik, sebagai bukti Anda diizinkan.','Bapak/Ibu, sebelum saya mulai, mohon balas pesan ini dengan kalimat berikut:\n\nSaya, pemilik {n}, mengizinkan {s} mengelola profil Google Maps {n} sebagai Pengelola (Manager). Kepemilikan profil tetap atas nama saya, dan izin ini bisa saya cabut kapan saja.\n\nNama:\nTanggal:'],
+['Untuk Google Maps: keterangan penginapan','Pasang di profil Google Maps, kalau kolom deskripsinya tersedia.','{n} adalah penginapan di {l} dengan keunggulan {u}. Dikelola tim lokal yang siap membantu mencarikan kapal, sopir, dan guide. Kirim tanggal menginap Anda, kami kabari kamar yang kosong.','{n} is a small stay in {l}, known for {u}. We are a local team, happy to help with boats, drivers and guides. Message us with your dates and we will reply with what is available.'],
+['Ke tamu yang pulang: minta ulasan','Kirim saat tamu check-out. Jangan menjanjikan hadiah atau potongan harga.','Terima kasih sudah menginap di {n}! Kalau ada waktu sebentar, ulasan jujur Kakak di Google sangat membantu tamu lain: [link ulasan]','Thank you for staying at {n}! If you have a minute, an honest review on Google helps other travellers find us: [review link]'],
+['Di Google Maps: jawab ulasan yang memuji','Sebut satu hal yang ditulis tamu, supaya tidak terasa seperti jawaban mesin.','Terima kasih, Kak [nama tamu]! Senang sekali Kakak menikmati [hal yang disebut tamu]. Kami tunggu kunjungan berikutnya di {n}.','Thank you, [guest name]! We are glad you enjoyed [what the guest mentioned]. We hope to welcome you back to {n}.'],
+['Di Google Maps: jawab ulasan yang mengeluh','Tanya dulu ke pemilik apa yang sudah diperbaiki. Jangan menulis yang belum dilakukan.','Terima kasih masukannya, Kak [nama tamu]. Kami mohon maaf soal [masalahnya]. Kami sudah [tindakan yang benar-benar dilakukan]. Kalau masih ada yang mengganjal, silakan hubungi kami langsung.','Thank you for telling us, [guest name], and we are sorry about [the problem]. We have [what was actually done]. Please message us directly if there is more we can put right.']];const bhs=TK.map(()=>2);
+/* Pekerjaan: judul, yang dibuatkan, bahan dari pemilik, langkah Anda */
+const K={
+maps:['Google Maps',['Profil dibuat atau diklaim atas nama pemilik','Nama, kategori, telepon, dan titik lokasi dirapikan','Jam check-in, check-out, dan fasilitas dilengkapi','Minimal 10 foto dipasang','Balasan untuk ulasan yang belum dijawab'],
+['Akun Google milik pemilik','Balasan izin mengelola','Nomor telepon yang aktif','Minimal 10 foto yang terang','Jam check-in dan check-out','Daftar fasilitas'],
+['Minta dan simpan balasan izin','Pemilik menambahkan saya sebagai Manager','Rapikan data dan titik lokasi','Pasang foto','Balas ulasan setelah teksnya disetujui pemilik','Tunjukkan hasilnya ke pemilik']],
+web:['Web villa',['Satu halaman, bahasa Inggris dan Indonesia','Foto dan keterangan tiap kamar','Harga atau tombol tanya harga','Tombol pesan lewat WhatsApp','Link ke Airbnb, Booking.com, dan Agoda bila ada','Jarak ke pantai, pelabuhan, dan bandara','Nama domain tahun pertama, atas nama pemilik'],
+['Nama domain yang diinginkan, atau domain lama','Foto utama dan 3 sampai 5 foto tiap kamar','Nama, isi, jumlah tamu, dan harga tiap kamar','Nomor WhatsApp untuk pesanan','Link aplikasi booking','Aturan DP dan pembatalan'],
+['Terima DP','Isi data villa','Pasang foto','Coba semua tombol di HP','Pemilik memeriksa harga dan tulisan','Sambungkan domain','Pasang link web di Google Maps','Terima pelunasan dan serahkan akses']],
+buku:['Panduan Tamu dan kartu QR',['Dua bahasa: Guest Directory dan Panduan Tamu','Info sarapan, check-out, dan jam tenang','Menu makanan dan minuman, pesanannya masuk ke WhatsApp resepsionis','Rekomendasi wisata dengan waktu tempuh dan saran','Tombol minta bantuan, misalnya handuk dan bersih kamar','Cara pakai AC, air panas, dan air minum','Nomor darurat, klinik terdekat, dan telepon resepsionis','Satu kartu QR untuk tiap kamar, sudah berisi nomor kamar dan WiFi'],
+['Nomor WhatsApp dan telepon resepsionis','Nama dan password WiFi, untuk kartu saja','Jam sarapan, check-out, dan jam tenang','Menu, harga, jam pesan, dan bahan yang sering bikin alergi','5 sampai 8 tempat wisata yang biasa disarankan ke tamu','Kontak sopir, kapal, atau guide yang dipercaya','Klinik terdekat dan nomor staf yang siaga','Nomor atau nama tiap kamar'],
+['Isi menu dan harga','Ukur waktu tempuh ke tiap tempat wisata','Isi cara pakai dan nomor darurat','Pemilik memeriksa semua isi','Buat kartu QR lalu coba dengan 2 HP','Cetak, laminasi, dan pasang di kamar','Ajari staf menerima pesanan dari WhatsApp']],
+ota:['Aplikasi booking',['Judul dan keterangan kamar dalam bahasa Inggris','Urutan foto dirapikan','Fasilitas dan aturan disamakan di semua aplikasi','Kalender antar aplikasi disambungkan bila didukung'],
+['Akun atas nama pemilik, bukan akun saya','Rekening pemilik untuk pencairan','Data dan foto tiap kamar','Harga terendah yang masih diterima','Tanggal yang sudah terisi','Orang yang siap membalas tamu'],
+['Pemilik membuat akun dan menambahkan saya','Isi keterangan dan foto','Atur harga dan kalender bersama pemilik','Coba lihat sebagai tamu','Ajari cara menutup tanggal supaya tidak dobel']]};
+const ALASAN={mapsB:'Banyak tamu mencari dari sini, dan memasang profilnya gratis.',mapsR:'Profilnya sudah ada. Tinggal dilengkapi, jadi cepat terlihat hasilnya.',webB:'Tamu yang sudah kenal bisa bertanya langsung tanpa komisi aplikasi booking.',webR:'Domain dan isi lamanya tetap dipakai. Jangan bilang webnya jelek, cukup sebut apa yang menyulitkan tamu.',buku:'Membantu tamu yang sudah menginap. Bisa dipasang sendiri tanpa web baru. Tanyakan dulu apakah sudah punya.',otaB:'Tawarkan setelah foto, harga, dan orang yang membalas chat sudah siap.',otaR:'Listing sudah ada. Rapikan foto dan judulnya setelah pekerjaan utama selesai.'};
+function rekom(v){const u=k=>{const q=U.find(x=>x[0]===k);return cocok(v,q)?v.u?.[k]:''},a=[];
+ if(u('maps')==='tidak')a.push(['maps','Buat profil Google Maps','mapsB']);
+ if(u('web')==='tidak')a.push(['web','Buat web villa','webB']);else if(u('tampil')==='tidak'||u('pesan')==='tidak')a.push(['web','Perbarui web yang ada','webR']);
+ if(v.d?.tamu0!=='bagus')a.push(['buku','Panduan Tamu dan kartu QR','buku']);
+ if(u('maps')==='ya'&&(u('telp')==='tidak'||u('ulas')==='tidak'))a.push(['maps','Rapikan Google Maps','mapsR']);
+ if(u('ota')==='tidak')a.push(['ota','Daftar ke aplikasi booking','otaB']);else if(u('ota')==='ya')a.push(['ota','Rapikan aplikasi booking','otaR']);
+ return a}
+const kotakR=v=>{const inti=['maps','web','ota'];if(inti.some(k=>!v.u?.[k]))return'<h2>Yang sebaiknya ditawarkan</h2><p class="s">Muncul setelah pertanyaan Maps, web, dan aplikasi booking dijawab.</p>';
+ const a=rekom(v),ragu=inti.filter(k=>v.u[k]==='ragu').length,nol=inti.every(k=>v.u[k]==='tidak');
+ return`<h2>Yang sebaiknya ditawarkan</h2><p class="s">Hanya untuk Anda, tidak ikut ke pesan. Mulai dari nomor 1.</p>${nol?'<p><b>Belum ada semuanya.</b> Pastikan dulu villanya masih buka, dan jangan tawarkan semua sekaligus.</p>':''}${ragu?'<p>Ada jawaban Belum yakin, jadi urutan ini bisa berubah.</p>':''}<ol class="rk">${a.map(x=>`<li><b>${x[1]}</b><span>${ALASAN[x[2]]}</span></li>`).join('')}</ol>`};
+const dipakai=v=>Object.keys(K).filter(k=>v.p?.[k]);
+const isian=(v,k,g)=>K[k][g==='b'?2:3].map((x,i)=>[x,!!v[g]?.[k+i]]);
+function rincian(v){const p=dipakai(v);if(!p.length)return'';const h=(k,t)=>(v[k]||'').trim()||`[isi ${t}]`;
+ return`RINCIAN PEKERJAAN ${v.nama.toUpperCase()}\n\nYang akan dibuatkan\n${p.map((k,i)=>`\n${i+1}. ${K[k][0]}\n${K[k][1].map(x=>'- '+x).join('\n')}`).join('\n')}\n\nYang saya perlukan dari Bapak/Ibu\n${[...new Set(p.flatMap(k=>K[k][2]))].map(x=>'- '+x).join('\n')}\n\nBiaya: ${h('biaya','biaya')}\nUang muka: ${h('dp','uang muka')}\nPerkiraan selesai: ${h('lama','lama pengerjaan')} setelah bahan lengkap\nPerbaikan setelah jadi: 2 kali${(v.rawat||'').trim()?`\nRawat bulanan: ${v.rawat.trim()}, termasuk perubahan menu, harga, foto, dan info`:''}\n\nBelum termasuk: jasa foto, iklan berbayar${v.p.web?', dan perpanjangan domain tahun berikutnya':''}.\nSemua akun${v.p.web?' dan domain':''} tetap milik Bapak/Ibu.\n\nKalau sudah sesuai, mohon balas "Setuju" beserta nama Bapak/Ibu.\n\n${saya||'[nama Anda]'}`}
+function bahanKurang(v){const x=[...new Set(dipakai(v).flatMap(k=>isian(v,k,'b').filter(y=>!y[1]).map(y=>y[0])))];return x.length?isiT(`Halo, Bapak/Ibu. Supaya pekerjaan {n} bisa lanjut, saya masih perlu:\n\n${x.map(y=>'- '+y).join('\n')}\n\nBoleh dikirim bertahap. Untuk password WiFi, cukup ketik langsung saat kita membuat kartunya, tidak perlu lewat chat.\n\n${saya||'[nama Anda]'}`,v):''}
+
+/* ---------- PENYIMPANAN ----------
+   Di Claude: tiap villa satu dokumen. Di browser PC: satu simpanan bersama, digabung per villa.
+   Sebelum menulis, isi terbaru dibaca lagi. Bila villa yang sama sudah diubah tab lain, tidak ada yang ditimpa:
+   perubahan tab ini disimpan sebagai salinan, lalu pengguna yang memilih. Rinciannya di dokumen/penyimpanan-alat.md */
+let V={},saya='',db=null,siap=false,aktif=null,saring=-1;const tunda={},kotor=new Set;
+const KUNCI='audit-villa',KB='audit-villa-bentrok:',SKEMA=2,TAB=Math.random().toString(36).slice(2,8);
+let dasar={},revKu={},sebelum={},bentrok={},rusak={},pindah='';
+const J=x=>x===undefined?undefined:JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(a=>[a,v[a]])):v),tiru=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
+const kataS=t=>$('simpan').textContent=t;
+const MODE=()=>db?'Tersimpan di akun Claude Anda, bisa dibuka dari HP dan PC.':'Tersimpan di browser perangkat ini saja. Salin cadangannya sesekali.';
+/* ---------- CATATAN INSTALASI ----------
+   Browser tidak bisa membaca folder di PC. Isinya ditempel atau dipilih sendiri dari catatan-alat.json buatan Client Generator. */
+const PKT={website_only:'Accommodation Website',guest_directory_only:'Digital Guest Directory',complete:'Complete'};
+const paketV=v=>v.p?.web&&v.p?.buku?'complete':v.p?.web?'website_only':v.p?.buku?'guest_directory_only':'';
+const RHS=/password|kata sandi|\bsandi\b|token|secret|api[_ -]?key|private key|gh[pousr]_|github_pat_|\bsk-|AKIA|xox[abp]-/i;
+function salahIns(x){if(!x||typeof x!=='object'||Array.isArray(x))return'isinya bukan catatan instalasi';if(typeof x.id!=='string'||!/^hd-[0-9a-hjkmnp-tv-z]{16}$/.test(x.id))return'ID instalasi tidak benar';if(typeof x.nama!=='string'||x.nama.length>120)return'nama tidak benar';if(!Object.hasOwn(PKT,x.paket))return`paket "${x.paket}" tidak dikenal`;
+ if(typeof x.dibuat!=='string'||!/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x.dibuat)||!tglSah(x.dibuat.slice(0,10))||isNaN(Date.parse(x.dibuat)))return'tanggal pembuatan tidak benar';for(const k of['versiTemplate','versiGenerator'])if(typeof x[k]!=='string'||!/^\d+\.\d+\.\d+(-[a-z0-9.]+)?$/.test(x[k]))return`${k} tidak benar`;
+ if(!['berhasil','gagal'].includes(x.status))return'status pembuatan tidak dikenal';if(typeof x.lokasi!=='string'||x.lokasi.length>400)return'lokasi folder tidak benar';if(typeof x.catatan!=='string'||x.catatan.length>400)return'catatan tidak benar';const q=x.qc;if(!q||!['lolos','gagal','belum'].includes(q.status)||![q.error,q.warning].every(n=>Number.isInteger(n)&&n>=0))return'hasil QC tidak benar';
+ if(x.status==='berhasil'&&(q.status!=='lolos'||q.error||!x.lokasi||!x.nama.trim()))return'status berhasil tidak cocok dengan hasil QC';if(RHS.test([x.nama,x.lokasi,x.catatan].join(' ')))return'terlihat memuat password atau token, jadi tidak disimpan';return''}
+/* Hanya bagian yang dikenal yang diambil. Sisanya tidak pernah disimpan. */
+function bacaIns(t,man){let x;try{x=JSON.parse(t)}catch{throw Error('Isinya tidak terbaca. Salin seluruh isi catatan-alat.json, dari tanda { sampai }.')}
+ if(x?.sidikKonfigurasi)throw Error('Ini manifest.json. Yang diperlukan catatan-alat.json.');if(x?.jenis!=='catatan-instalasi')throw Error('Ini bukan catatan-alat.json dari Client Generator.');if(x.skema!==1)throw Error('Catatan ini dibuat oleh generator yang lebih baru. Perbarui alat ini dulu.');
+ const y={id:x.idInstalasi,nama:x.nama,paket:x.paket,dibuat:x.dibuat,versiTemplate:x.versiTemplate,versiGenerator:x.versiGenerator,status:x.status,lokasi:x.lokasi,qc:{status:x.qc?.status,error:x.qc?.error,warning:x.qc?.warning},catatan:x.catatan??''},s=salahIns(y);if(s)throw Error('Catatan ditolak: '+s+'.');
+ if(man){const b=[['idInstalasi','id'],['nama','nama'],['paket','paket'],['dibuat','dibuat'],['versiTemplate','versiTemplate'],['versiGenerator','versiGenerator']].filter(([a,c])=>man[a]!==y[c]).map(z=>z[0]);if(b.length)throw Error(`Catatan tidak cocok dengan manifest: ${b.join(', ')}. Tidak ada yang dicatat.`);y.manifest=true}return y}
+let drafIns='',manIns=null;
+const kotakIns=v=>{const p=paketV(v),a=v.ins||[];return`<section class="w" id="ins"><div class="in"><h2>Instalasi klien</h2><p class="s">${p?`Paket yang disepakati: ${PKT[p]}.`:'Paket belum diketahui. Centang Web villa, Panduan Tamu, atau keduanya di pekerjaan.'}</p>
+ ${a.map(x=>`<div class="kj"><h3>${x.status==='berhasil'?'Berhasil dibuat':'Gagal dibuat'}</h3><dl class="di"><dt>Nama</dt><dd>${E(x.nama||'-')}</dd><dt>ID instalasi</dt><dd>${E(x.id)}</dd><dt>Paket</dt><dd>${PKT[x.paket]}${p&&p!==x.paket?' <b class="gl">Berbeda dengan yang disepakati</b>':''}</dd><dt>Dibuat</dt><dd>${tgl(lokalT(x.dibuat))}</dd><dt>Versi</dt><dd>Template ${E(x.versiTemplate)}, generator ${E(x.versiGenerator)}</dd><dt>QC</dt><dd>${{lolos:'Lolos',gagal:'Tidak lolos',belum:'Belum sampai QC'}[x.qc.status]}, ${x.qc.error} ERROR, ${x.qc.warning} WARNING</dd>${x.lokasi?`<dt>Folder di PC</dt><dd>${E(x.lokasi)}</dd>`:''}${x.catatan?`<dt>Catatan</dt><dd>${E(x.catatan)}</dd>`:''}${x.manifest?'<dt>Manifest</dt><dd>Sudah dicocokkan</dd>':''}</dl><div class="r"><button class="b g" type="button" data-hi="${E(x.id)}" aria-label="Hapus catatan ${E(x.id)}">Hapus catatan</button></div></div>`).join('')}
+ <label class="k" style="margin-top:22px">Isi catatan-alat.json<textarea id="tins" rows="4" spellcheck="false" aria-describedby="hins">${E(drafIns)}</textarea></label><p class="s" id="hins">Alat ini tidak bisa membaca folder di PC. Tempel isinya, atau pilih berkasnya. Bila manifest.json ikut dipilih, keduanya dicocokkan.</p>
+ <div class="r"><button class="b" type="button" id="cins">Catat instalasi</button><button class="b g" type="button" id="bins">Pilih berkas</button><input type="file" id="fins" accept=".json,application/json" multiple hidden></div><p id="pins" role="status"></p></div></section>`};
+const lokalT=s=>{const d=new Date(s);return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+function catatIns(){const v=V[aktif],id=aktif,pesanI=t=>{$('pins').textContent=t};if(!v||!siap)return;let x;if(!drafIns.trim())return pesanI('Tempel dulu isi catatan-alat.json.');try{x=bacaIns(drafIns,manIns)}catch(e){return pesanI(e.message)}
+ const punya=Object.values(V).find(y=>y.ins?.some(z=>z.id===x.id));if(punya)return pesanI(`ID ${x.id} sudah tercatat di ${punya.nama}. Tidak dicatat dua kali.`);
+ const p=paketV(v),beda=[];if(sama(x.nama)!==sama(v.nama))beda.push(`Nama di catatan "${x.nama||'(kosong)'}", sedangkan villa ini "${v.nama}".`);if(p!==x.paket)beda.push(p?`Paket di catatan ${PKT[x.paket]}, sedangkan yang disepakati ${PKT[p]}.`:`Paket di catatan ${PKT[x.paket]}, tetapi pekerjaannya belum dicentang.`);
+ const f=()=>{const w=V[id];if(!w)return;(w.ins??=[]).push(x);drafIns='';manIns=null;simpan(id);if(aktif===id){cek();$('pins').textContent='Instalasi sudah dicatat.'}};
+ if(beda.length)return tanya('Catatannya berbeda',beda.join(' ')+' Pastikan ini klien yang benar.','Tetap catat',f);f()}
+/* Pemeriksa satu data villa. Dipakai saat membuka, menerima dari tab lain, dan mengembalikan cadangan. */
+const tglSah=x=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(x);if(!m||m[1]<2020||m[1]>2100)return false;const d=new Date(+m[1],m[2]-1,+m[3]);return d.getMonth()===m[2]-1&&d.getDate()===+m[3]};
+function periksaV(id,v){const s=[];if(!/^v[a-z0-9]{6,30}$/.test(id))s.push('kode villa tidak dikenal');if(!v||typeof v!=='object'||Array.isArray(v))return[...s,'isinya bukan data villa'];
+ if(typeof v.nama!=='string'||!v.nama.trim())s.push('nama kosong');if(!Object.hasOwn(ST,v.status))s.push(`status "${v.status}" tidak dikenal`);
+ for(const[k,n]of[['kirim1','tanggal pesan dikirim'],['kirim2','tanggal pesan susulan'],['setuju','tanggal setuju']])if(v[k]!=null&&v[k]!==''&&(typeof v[k]!=='string'||!tglSah(v[k])))s.push(`${n} (${k}) "${v[k]}" bukan tanggal yang benar, seharusnya seperti 2026-12-29`);
+ if(v.status==='kirim'&&!v.kirim1)s.push('tanggal pesan dikirim (kirim1) kosong');if(v.status==='susul'&&!v.kirim2)s.push('tanggal pesan susulan (kirim2) kosong');
+ if(v.dibuat!=null&&(typeof v.dibuat!=='string'||isNaN(Date.parse(v.dibuat))))s.push(`waktu dibuat (dibuat) "${v.dibuat}" bukan waktu yang benar`);
+ for(const k of['u','d','p','b','k'])if(v[k]!=null&&(typeof v[k]!=='object'||Array.isArray(v[k])))s.push(`bagian "${k}" rusak`);
+ for(const k of['lokasi','wa','web','unggul','catatan','puji','pesan','biaya','dp','lama','rawat','kamar','ssid','dalam'])if(v[k]!=null&&typeof v[k]!=='string')s.push(`"${k}" harus berupa tulisan`);
+ if(v.ins!=null){if(!Array.isArray(v.ins))s.push('catatan instalasi (ins) rusak');else v.ins.forEach((x,i)=>{const e=salahIns(x);if(e)s.push(`catatan instalasi nomor ${i+1}: ${e}`)})}
+ for(const[k,x]of Object.entries(v.u||{}))if(!['ya','tidak','ragu'].includes(x))s.push(`jawaban cek singkat "${k}" tidak dikenal`);
+ for(const[k,x]of Object.entries(v.d||{}))if(!['bagus','kurang',''].includes(x))s.push(`jawaban cek lengkap "${k}" tidak dikenal`);return s}
+const terima=(id,v)=>{const s=periksaV(id,v);if(s.length){rusak[id]={v,s};return false}delete rusak[id];return true};
+/* Membaca simpanan browser. Isi yang tidak terbaca dipindahkan ke tempat lain, tidak dihapus. */
+function bacaLokal(){let s;try{s=localStorage.getItem(KUNCI)}catch{return{v:{},saya:'',r:{},rev:0,tutup:true}}if(s===null)return{v:{},saya:'',r:{},rev:0};
+ try{const x=JSON.parse(s);if(!x||typeof x!=='object'||x.v!=null&&(typeof x.v!=='object'||Array.isArray(x.v)))throw 0;return{v:x.v||{},saya:typeof x.saya==='string'?x.saya:'',r:x.r||{},rev:x.rev||0}}
+ catch{try{const n=KUNCI+'-rusak-'+Date.now();localStorage.setItem(n,s);localStorage.removeItem(KUNCI);pindah=n;return{v:{},saya:'',r:{},rev:0}}catch{return{v:{},saya:'',r:{},rev:0,tutup:true}}}}
+const pakaiLokal=L=>{V={};for(const[k,x]of Object.entries(L.v))if(terima(k,x))V[k]=x;saya=L.saya;dasar={_saya:J({nama:saya})};revKu={...L.r};for(const k in V)dasar[k]=J(V[k]);
+ try{for(let i=0;i<localStorage.length;i++){const n=localStorage.key(i);if(!n.startsWith(KB))continue;const x=JSON.parse(localStorage.getItem(n)),id=x.id;if(J(x.milik)===dasar[id]||bentrok[id])continue;bentrok[id]={lain:tiru(id==='_saya'?{nama:saya}:V[id]),kunci:n,waris:true};if(id==='_saya')saya=x.milik?.nama||'';else if(x.milik)V[id]=x.milik;else delete V[id]}}catch{}};
+/* Gabung per villa: hanya tab ini berubah = tulis, hanya tab lain berubah = ikut, dua-duanya berubah = bentrok */
+function simpanLokal(){const S=bacaLokal();if(S.tutup){kataS('Belum tersimpan. Browser menolak menyimpan, jadi salin cadangan sekarang.');return false}
+ const M={...V,_saya:{nama:saya}},T={...S.v,_saya:{nama:S.saya}},out={},r={...S.r},ikut=[],tulis=[];
+ for(const id of new Set([...Object.keys(M),...Object.keys(T)])){const m=J(M[id]),d=dasar[id],t=J(T[id]),rs=r[id]||0,rk=revKu[id]||0;
+  if(m===t){out[id]=T[id];if(bentrok[id])lepas(id);dasar[id]=t;revKu[id]=rs;continue}
+  if(bentrok[id]){bentrok[id].lain=tiru(T[id]);out[id]=T[id];continue}
+  let dd=d;if(t!==d&&rs<=rk&&d!==undefined){if(sebelum[id]?.[rs]===t)dd=t;else if(m===d){bentrok[id]={lain:tiru(T[id])};out[id]=T[id];continue}} // tulisan tab ini tertimpa tab yang belum tahu
+  if(t===dd){out[id]=M[id];r[id]=Math.max(rs,rk)+1;tulis.push([id,t]);continue}
+  if(m===dd){if(id==='_saya'||T[id]===undefined||terima(id,T[id])){out[id]=T[id];ikut.push(id)}else out[id]=T[id];continue}
+  bentrok[id]={lain:tiru(T[id])};out[id]=T[id]}
+ if(tulis.length){const v={...out};delete v._saya;for(const k in v)if(v[k]===undefined)delete v[k];
+  try{localStorage.setItem(KUNCI,JSON.stringify({skema:SKEMA,rev:S.rev+1,r,v,saya:out._saya?.nama||''}))}catch{kataS('Belum tersimpan. Penyimpanan browser penuh atau ditolak, jadi salin cadangan sekarang.');return false}
+  for(const[id,t]of tulis){const h=sebelum[id]??={};h[revKu[id]||0]=dasar[id];h[r[id]-1]=t;dasar[id]=h[r[id]]=J(M[id]);revKu[id]=r[id];const k=Object.keys(h);if(k.length>400)delete h[k[0]]}}
+ for(const id of ikut){if(id==='_saya')saya=T._saya.nama;else if(T[id]===undefined)delete V[id];else V[id]=T[id];dasar[id]=J(T[id]);revKu[id]=r[id]||0;delete sebelum[id]}
+ for(const id in bentrok)draf(id);kataS(Object.keys(bentrok).length?'Ada perubahan yang belum tersimpan karena bentrok dengan tab lain. Pilih di bagian atas.':MODE());tampilB();return ikut}
+const draf=id=>{const b=bentrok[id];b.kunci??=KB+id+':'+TAB;try{localStorage.setItem(b.kunci,JSON.stringify({id,milik:id==='_saya'?{nama:saya}:V[id],waktu:new Date().toISOString()}))}catch{}},lepas=id=>{try{localStorage.removeItem(bentrok[id].kunci)}catch{}delete bentrok[id]};
+function segarkan(ikut){if(!ikut?.length)return;daftar();const e=document.activeElement,i=e?.id,a=e?.selectionStart;
+ if(ikut.includes('_saya')&&$('sy')&&!$('v-cek').hidden){$('sy').value=saya;pesan()}
+ if(aktif&&ikut.includes(aktif)){if(!V[aktif]){aktif=null;ingat();location.hash='daftar';return kabar('Villa yang sedang dibuka baru saja dihapus di tab lain.')}
+  if(!$('v-cek').hidden)cek();else if(!$('v-teks').hidden)teks();else if(!$('v-kartu').hidden){for(const[x,k]of[['web','web'],['kmr','kamar'],['ssid','ssid']])$(x).value=V[aktif][k]||'';kartu()}
+  if(i&&$(i)&&i!=='dlg'){$(i).focus();try{$(i).setSelectionRange(a,a)}catch{}}kabar('Villa ini baru diubah di tab lain. Tampilan sudah memakai isi terbaru.')}
+ else kabar('Daftar diperbarui dari tab lain.')}
+let tk;const kabar=t=>{$('kbr').textContent=t;$('kbr').hidden=false;clearTimeout(tk);tk=setTimeout(()=>$('kbr').hidden=true,8000)};
+addEventListener('storage',e=>{if(db||!siap)return;if(e.key===KUNCI||e.key===null)segarkan(simpanLokal());
+ else if(e.key?.startsWith(KB)&&e.newValue===null)for(const id in bentrok)if(bentrok[id].waris&&bentrok[id].kunci===e.key){const S=bacaLokal(),t=id==='_saya'?{nama:S.saya}:S.v[id];delete bentrok[id];if(id==='_saya')saya=t.nama;else if(t)V[id]=t;else delete V[id];dasar[id]=J(t);revKu[id]=S.r[id]||0;tampilB();rute()}});
+const NB={nama:'nama',lokasi:'lokasi',wa:'nomor WA',web:'alamat web',unggul:'keunggulan',status:'status',catatan:'catatan',puji:'pujian',u:'jawaban cek singkat',d:'jawaban cek lengkap',kirim1:'tanggal kirim',kirim2:'tanggal susulan',pesan:'pesan terkirim',p:'pekerjaan',b:'bahan',k:'langkah kerja',biaya:'biaya',dp:'uang muka',lama:'lama pengerjaan',rawat:'rawat bulanan',kamar:'daftar kamar',ssid:'nama WiFi',setuju:'tanggal setuju',dalam:'bagian susulan',ins:'catatan instalasi'};
+function tampilB(){const id=Object.keys(bentrok)[0],B=$('btr');B.hidden=!id;if(!id)return;const b=bentrok[id],m=id==='_saya'?{nama:saya}:V[id],l=b.lain,n=Object.keys(bentrok).length,nm=id==='_saya'?'Nama Anda':m?.nama||l?.nama;
+ const beda=m&&l?[...new Set([...Object.keys(m),...Object.keys(l)])].filter(k=>J(m[k])!==J(l[k])).map(k=>NB[k]||k).join(', '):'';
+ $('btj').textContent=`${nm} berubah di dua tab`+(n>1?` (1 dari ${n})`:'');$('btp').textContent=!m?'Di tab ini dihapus, tetapi di tab lain diubah. Belum ada yang hilang.':!l?'Di tab lain dihapus, tetapi di tab ini diubah. Belum ada yang hilang.':`Yang berbeda: ${beda}. Belum ada yang hilang. Pilih mana yang disimpan.`;
+ $('bt2').hidden=!m||!l||id==='_saya';$('btm').textContent=m?'Pakai isi tab ini':'Tetap hapus';$('btl').textContent=l?'Pakai isi tab lain':'Ikut hapus';B.dataset.id=id}
+function putus(pilih){const id=$('btr').dataset.id,b=bentrok[id];if(!b)return;const S=bacaLokal(),t=id==='_saya'?{nama:S.saya}:S.v[id];
+ if(J(t)!==J(b.lain)){b.lain=tiru(t);tampilB();return kabar('Isi di tab lain berubah lagi. Baca dulu perbedaannya, lalu pilih.')}
+ const m=id==='_saya'?{nama:saya}:V[id];dasar[id]=J(t);revKu[id]=S.r[id]||0;delete sebelum[id];lepas(id);
+ if(pilih==='dua'){const x=tiru(m);x.nama=(x.nama+' (salinan)').slice(0,70);const n='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);V[n]=x;V[id]=tiru(t)}
+ else if(pilih==='lain'){if(id==='_saya')saya=t.nama;else if(t)V[id]=tiru(t);else delete V[id]}
+ simpanLokal();if(aktif&&!V[aktif]){aktif=null;ingat();location.hash='daftar'}rute();if(!Object.keys(bentrok).length)kabar(pilih==='dua'?'Keduanya tersimpan. Isi dari tab ini diberi nama (salinan).':'Pilihan Anda sudah disimpan.')}
+const antre={};
+function kirimDb(jalur,isi){antre[jalur]=(antre[jalur]||Promise.resolve()).then(()=>isi===null?db.doc(jalur).delete():db.doc(jalur).set(isi)).then(()=>kataS(MODE()),()=>kataS('Perubahan terakhir belum tersimpan. Periksa internet, lalu ubah sekali lagi.'));return antre[jalur]}
+function simpan(id){if(!db)return segarkan(simpanLokal());kotor.add(id);kataS('Menyimpan…');clearTimeout(tunda[id]);tunda[id]=setTimeout(()=>siram(id),500)}
+function siram(id){clearTimeout(tunda[id]);if(!kotor.has(id))return;const x=id==='saya'?{nama:saya}:V[id];if(!x)return kotor.delete(id);kirimDb(id==='saya'?'atur/saya':'villa/'+id,JSON.parse(JSON.stringify(x))).then(()=>kotor.delete(id))}
+addEventListener('visibilitychange',()=>{if(document.hidden&&db)[...kotor].forEach(siram)});
+function mulai(){if(siap)return;siap=true;kataS(MODE());rute()}
+async function buka(){
+ const L=bacaLokal(),keLokal=()=>{pakaiLokal(L);mulai();tampilB();if(Object.keys(bentrok).length)kataS('Ada perubahan yang belum tersimpan karena bentrok dengan tab lain. Pilih di bagian atas.')};
+ if(!window.claude?.use)return keLokal();
+ let telat=false;const j=setTimeout(()=>{if(!siap){telat=true;keLokal()}},10000);
+ const d=await claude.use('db').catch(()=>null);if(telat)return;
+ if(!d){clearTimeout(j);return keLokal()}
+ d.doc('atur/saya').get().then(s=>{if(s.exists&&!saya){saya=s.data().nama||'';if(aktif&&$('sy')&&document.activeElement!==$('sy')){$('sy').value=saya;pesan()}}}).catch(()=>{});
+ d.collection('villa').onSnapshot(s=>{
+  if(telat||(!siap&&s.metadata?.fromCache))return;clearTimeout(j);db=d;
+  const b={};s.docs.forEach(x=>{const y=JSON.parse(JSON.stringify(x.data()));if(terima(x.id,y))b[x.id]=y});for(const k of kotor)if(k!=='saya'){if(V[k])b[k]=V[k];}
+  const beda=aktif&&JSON.stringify(b[aktif])!==JSON.stringify(V[aktif]);V=b;
+  if(!siap){const p=Object.entries(L.v||{}).filter(([k,x])=>!V[k]&&!rusak[k]&&terima(k,x));p.forEach(([k,x])=>{V[k]=x});if(p.length)Promise.all(p.map(([k,x])=>kirimDb('villa/'+k,x))).then(()=>db.collection('villa').get()).then(q=>{const ada=Object.fromEntries(q.docs.map(x=>[x.id,J(x.data())]));if(Object.entries(L.v).every(([k,x])=>ada[k]===J(x)))localStorage.removeItem(KUNCI)}).catch(()=>{});mulai()}
+  else{daftar();if(beda&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))rute()}
+ },()=>{if(!siap){clearTimeout(j);telat=true;keLokal()}else kataS('Sambungan terputus. Muat ulang halaman ini.')});
+}
+/* ---------- BANTUAN ---------- */
+const kini=()=>{const d=new Date;return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+const plus=(s,n)=>{const[y,m,d]=s.split('-').map(Number),t=new Date(y,m-1,d+n);return[t.getFullYear(),t.getMonth()+1,t.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+const tgl=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})};
+const batas=v=>v.status==='kirim'&&v.kirim1?plus(v.kirim1,TUNGGU):v.status==='susul'&&v.kirim2?plus(v.kirim2,TUNGGU):null;
+const waktunya=v=>{const b=batas(v);return b&&b<=kini()};
+const isiT=(s,v)=>s.replaceAll('{n}',v?.nama||'[nama villa]').replaceAll('{l}',v?.lokasi||'[lokasi]').replaceAll('{u}',v?.unggul||'[keunggulan]').replaceAll('{s}',saya||'[nama Anda]');
+const nomorWa=s=>{const a=String(s??'').trim(),d=a.replace(/\D/g,'');if(!a)return'';if(!/^\+?[\d\s().-]+$/.test(a))return null;const n=d.startsWith('0')&&a[0]!=='+'?'62'+d.slice(1):a[0]==='+'||d.startsWith('62')?d:null;if(!n)return null;return n.startsWith('62')?/^62(8[1-9]\d{7,10}|[2-7]\d{7,10})$/.test(n)?n:null:/^[1-9]\d{7,14}$/.test(n)?n:null};
+const cocok=(v,u)=>!u[6]||v.u?.[u[6]]==='ya';
+const temuan1=v=>U.filter(u=>cocok(v,u)&&v.u?.[u[0]]==='tidak').map(u=>u[4]);
+const kurang=(v,k)=>(D[k][2].map((x,i)=>[x,v.d?.[k+i]])).filter(x=>x[1]==='kurang').map(x=>x[0]);
+const boleh=(v,k)=>!D[k][1]||v.u?.[D[k][1]]!=='tidak';
+/* ---------- PESAN ---------- */
+function umpan(v){const t=temuan1(v).slice(0,2);if(!t.length)return'';const p=(v.puji||'').trim()||U.filter(u=>cocok(v,u)&&v.u?.[u[0]]==='ya').map(u=>u[5])[0]||'';
+ return isiT(`Halo, Bapak/Ibu pengelola {n}. Perkenalkan, saya {s}.${p?' '+p.replace(/([^.!?])$/,'$1.'):''}\n\n${t.length>1?'Ada dua hal kecil':'Ada satu hal kecil'} yang mungkin membuat tamu lebih mudah menghubungi {n}:\n\n${t.length>1?t.map((x,i)=>`${i+1}. ${x}`).join('\n'):t[0]}\n\nKalau berkenan, saya bisa kirimkan contoh perbaikannya untuk dilihat dulu. Tidak ada biaya dan tidak ada kewajiban apa pun.`,v)}
+function susulan(v){const k=v.dalam,a=k?kurang(v,k)[0]:null,s=temuan1(v)[2];const t=a?`${a[2]}. Sarannya: ${a[3][0].toLowerCase()+a[3].slice(1)}.`:s;if(!t)return'';
+ return isiT(`Halo, Bapak/Ibu. Saya {s}, yang beberapa hari lalu mengirim pesan soal {n}.\n\nSaya menemukan satu hal lagi yang mungkin berguna. ${t}\n\nSilakan dipakai sendiri, tidak harus lewat saya. Kalau ingin dibantu, cukup balas pesan ini.`,v)}
+function laporan(v){const b=[],p=[];for(const u of U)if(cocok(v,u)&&v.u?.[u[0]]==='ya')b.push(isiT(u[5],v));
+ for(const k in D)if(boleh(v,k))D[k][2].forEach((x,i)=>{const s=v.d?.[k+i];if(s==='bagus')b.push(x[0]+'.');if(s==='kurang')p.push([x[2],x[3]])});
+ const t=temuan1(v).map(x=>isiT(x,v));if(!t.length&&!p.length&&!b.length)return'';
+ return`HASIL CEK ${v.nama.toUpperCase()}\n${tgl(kini())}\n`+(b.length?`\nYang sudah bagus\n${b.map(x=>'- '+x).join('\n')}\n`:'')+(t.length||p.length?`\nYang perlu dirapikan\n${[...t,...p.map(x=>`${x[0]}.\n   Saran: ${x[1][0].toLowerCase()+x[1].slice(1)}.`)].map((x,i)=>`${i+1}. ${x}`).join('\n')}\n`:'')+`\nDicek oleh ${saya||'[nama Anda]'} dari informasi yang terlihat umum dan keterangan pemilik.`}
+/* ---------- TAMPILAN DAFTAR ---------- */
+function daftar(){
+ const a=Object.entries(V),n=KL.map(k=>a.filter(([,v])=>k[1].includes(v.status)).length),w=a.filter(([,v])=>waktunya(v)).length;
+ $('ring').firstElementChild.innerHTML=KL.map((k,i)=>`<button type="button" data-k="${i}" aria-pressed="${saring===i}"><b>${n[i]}</b>${k[0]}</button>`).join('');
+ $('hari').textContent=w?`Hari ini ada ${w} villa yang perlu ditindaklanjuti.`:a.length?'Belum ada yang perlu ditindaklanjuti hari ini.':'Cek villa 5 menit, kirim pesan singkat, tunggu balasan.';
+ $('ksg').hidden=!siap||a.length>0;const rk=Object.entries(rusak);$('rsk').hidden=!rk.length&&!pindah;$('rsl').innerHTML=rk.map(([id,x])=>`<li>${E(typeof x.v?.nama==='string'&&x.v.nama||id)}: ${E(x.s.join('; '))}</li>`).join('')+(pindah?'<li>Simpanan lama tidak terbaca, jadi dipindahkan. Daftar dimulai dari kosong.</li>':'');
+ const u=a.filter(([,v])=>saring<0||KL[saring][1].includes(v.status)).sort((x,y)=>(waktunya(y[1])-waktunya(x[1]))||(KL.findIndex(k=>k[1].includes(x[1].status))-KL.findIndex(k=>k[1].includes(y[1].status)))||String(y[1].dibuat).localeCompare(String(x[1].dibuat)));
+ $('dft').innerHTML=u.map(([id,v])=>{const b=batas(v),j=U.filter(q=>cocok(v,q)).length,s=U.filter(q=>cocok(v,q)&&v.u?.[q[0]]).length;
+  return`<li><button type="button" data-id="${E(id)}"><b>${E(v.nama)}</b><small>${v.status==='cek'?`${s} dari ${j} pertanyaan dijawab`:b?(waktunya(v)?'Belum dibalas. Buka untuk langkah berikutnya':'Tunggu sampai '+tgl(b)):E(v.lokasi||'Buka untuk melihat')}</small><em class="${waktunya(v)?'p':''}">${waktunya(v)?'Tindak lanjuti':E(ST[v.status]||'').split(',')[0]}</em></button></li>`}).join('')||(a.length?'<li><p class="s" style="padding:16px 0">Belum ada villa di status ini.</p></li>':'');
+ }
+const pilih=(nm,k,o,v)=>`<div class="pl">${o.map(([x,t,c])=>`<label class="${c}"><input type="radio" name="${nm}" id="${nm}-${x}" data-j="${k}" value="${x}" ${v===x?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+/* ---------- TAMPILAN VILLA ---------- */
+function cek(){
+ const v=V[aktif];$('cnama').textContent=v.nama;$('cst').textContent=ST[v.status];
+ const ok=['cek','kirim','susul','tertarik','klien'].includes(v.status);let h='';
+ const q=`${v.nama} ${v.lokasi||'Lombok'}`;
+ const tanya=`<section class="w"><div class="in"><h2>Cek singkat, sekitar 5 menit</h2><p class="s">Buka tombolnya, lihat, lalu jawab. Yang belum yakin tidak ikut masuk ke pesan.</p><div style="margin-top:20px">${U.map(u=>`<fieldset class="tny" data-u="${u[0]}" ${cocok(v,u)?'':'hidden'}><legend>${u[1]}</legend><p class="s">${u[2]}</p>${u[3](q).length?`<div class="cr">${u[3](q).map(([t,l])=>`<a href="${E(l)}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`:''}${pilih('u-'+u[0],'u.'+u[0],[['ya','Ya','y'],['tidak','Tidak','t'],['ragu','Belum yakin','']],v.u?.[u[0]])}</fieldset>`).join('')}</div></div></section>`;
+ const kotak=(j,ket,btn)=>`<section class="w tm"><div class="in"><h2>${j}</h2><p class="s">${ket}</p><p id="kosongp" class="s" hidden></p><p class="ps pesan" id="psn"></p><div class="r"><button class="b" type="button" data-s="psn" id="slp">Salin pesan</button><a class="b g" id="wa" target="_blank" rel="noopener" hidden>Buka di WhatsApp</a>${btn}</div></div></section>`;
+ const sy=`<label class="k">Nama Anda<input id="sy" maxlength="50" value="${E(saya)}"></label>`;
+ const cl=k=>`<div class="bg"><h3>${D[k][0]}</h3>${D[k][2].map((x,i)=>`<fieldset class="tny"><legend>${x[0]}</legend><p class="s">${x[1]}</p>${pilih('d-'+k+i,'d.'+k+i,[['bagus','Bagus','y'],['kurang','Perlu dirapikan','t'],['','Belum dicek','']],v.d?.[k+i]||'')}</fieldset>`).join('')}</div>`;
+ if(v.status==='cek')h=tanya+`<section class="w" style="padding-top:0"><div class="in"><div class="dua" style="margin:0">${sy}<label class="k">Pujian yang jujur (boleh kosong)<input id="puji" maxlength="140" value="${E(v.puji)}" placeholder="Misalnya: Kolamnya bagus sekali"></label></div></div></section>`+kotak('Pesan umpan','Baca ulang sebelum dikirim. Paling banyak dua temuan, sisanya disimpan untuk pesan susulan.','')+`<section class="w"><div class="in" id="rkm">${kotakR(v)}</div></section>`;
+ else if(v.status==='kirim'&&waktunya(v))h=`<section class="w"><div class="in"><h2>Dalami satu bagian saja</h2><p class="s">Pilih bagian yang paling mudah terlihat kurangnya.</p><label class="k" style="margin-top:16px">Bagian yang dicek<select id="dalam"><option value="">Pilih bagian</option>${Object.keys(D).filter(k=>k!=='tamu'&&v.u?.[D[k][1]]==='ya').map(k=>`<option value="${k}" ${v.dalam===k?'selected':''}>${D[k][0]}</option>`).join('')}</select></label>${v.dalam&&D[v.dalam]?cl(v.dalam):''}</div></section>`+kotak('Pesan susulan','Hanya satu temuan baru. Kirim sekali saja.','');
+ else if(v.status==='klien'){const p=dipakai(v),cb=(k,g,x,i)=>`<label class="ct"><input type="checkbox" id="${g}-${k}${i}" data-c="${g}.${k}${i}" ${x[1]?'checked':''}><span>${x[0]}</span></label>`;
+  h=`<section class="w"><div class="in"><h2>Pekerjaan yang disepakati</h2><p class="s">Centang yang diminta pemilik. Rinciannya langsung berubah.</p><div style="margin-top:14px">${Object.keys(K).map(k=>`<label class="ct"><input type="checkbox" id="p-${k}" data-c="p.${k}" ${v.p?.[k]?'checked':''}><b>${K[k][0]}</b></label>`).join('')}</div><div class="dua"><label class="k">Biaya<input id="h-biaya" maxlength="60" value="${E(v.biaya)}" placeholder="Misalnya Rp1.500.000"></label><label class="k">Uang muka<input id="h-dp" maxlength="60" value="${E(v.dp)}" placeholder="Misalnya 50% di awal"></label><label class="k">Lama pengerjaan<input id="h-lama" maxlength="60" value="${E(v.lama)}" placeholder="Misalnya 7 hari"></label><label class="k">Rawat bulanan (boleh kosong)<input id="h-rawat" maxlength="60" value="${E(v.rawat)}" placeholder="Misalnya Rp150.000 per bulan"></label>${sy}</div></div></section>`+kotak('Rincian untuk pemilik','Kirim sebelum mulai bekerja, supaya sama-sama jelas.','').replace('Salin pesan','Salin rincian').replace('ps pesan','ps lp')
+  +`<section class="w" style="padding-bottom:0"><div class="in"><h2>Alat untuk villa ini</h2><div class="r"><a class="b" href="#teks">Pesan siap kirim</a><a class="b g" href="#kartu">Buat kartu QR kamar</a></div></div></section>`
+  +(p.length?`<section class="w"><div class="in"><h2>Bahan dan langkah kerja</h2>${p.map(k=>`<div class="kj"><h3>${K[k][0]}</h3><h4>Bahan yang sudah diterima</h4>${isian(v,k,'b').map((x,i)=>cb(k,'b',x,i)).join('')}<h4>Langkah yang sudah selesai</h4>${isian(v,k,'k').map((x,i)=>cb(k,'k',x,i)).join('')}</div>`).join('')}</div></section><section class="w tm" id="bk"><div class="in"><h2>Tagih bahan yang belum ada</h2><p class="ps pesan" id="psn2"></p><div class="r"><button class="b" type="button" data-s="psn2">Salin pesan</button></div></div></section>`:'')
+  +`<section class="w" style="padding-bottom:0"><div class="in"><details><summary>Lihat hasil cek lengkap</summary>${Object.keys(D).filter(k=>boleh(v,k)).map(cl).join('')}</details></div></section>`}
+ else if(v.status==='tertarik')h=`<section class="w"><div class="in"><h2>Cek lengkap, sekitar 20 sampai 30 menit</h2><p class="s">Hanya yang sudah Anda jawab yang masuk ke laporan.</p>${Object.keys(D).map(k=>boleh(v,k)?cl(k):`<div class="bg"><h3>${D[k][0]}</h3><p class="s">Dilewati, karena di cek singkat jawabannya Tidak.</p></div>`).join('')}</div></section>`+kotak('Laporan untuk pemilik','Kirim lewat WhatsApp atau tunjukkan langsung saat bertemu.',``).replace('Salin pesan','Salin laporan').replace('ps pesan','ps lp')+`<section class="w"><div class="in" id="rkm">${kotakR(v)}</div></section>`;
+ else if(ok)h=v.pesan?`<section class="w tm"><div class="in"><h2>Pesan yang sudah dikirim</h2><p class="ps pesan">${E(v.pesan)}</p></div></section>`:'';
+ if(v.status==='klien'||v.status==='beres'||v.ins?.length)h+=kotakIns(v);
+ $('isi').innerHTML=h;
+ for(const k of['nama','lokasi','wa','web','unggul','catatan'])$('e-'+k).value=v[k]||'';$('e-status').innerHTML=Object.entries(ST).map(([k,t])=>`<option value="${k}">${t}</option>`).join('');$('e-status').value=v.status;
+ pesan();
+}
+function pesan(){
+ const v=V[aktif];if(!v)return;$('wah').hidden=nomorWa(v.wa)!==null;const w=waktunya(v),T=v.status==='cek'?umpan(v):v.status==='kirim'&&w?susulan(v):v.status==='tertarik'?laporan(v):v.status==='klien'?rincian(v):'';if($('rkm'))$('rkm').innerHTML=kotakR(v);if($('psn2')){const t=bahanKurang(v);$('psn2').textContent=t;$('bk').hidden=!t}
+ const lk=dipakai(v).flatMap(k=>isian(v,k,'k')),sl=lk.filter(x=>x[1]).length;
+ if($('psn')){$('psn').textContent=T;$('psn').hidden=!T;$('slp').disabled=!T;const semua=U.filter(u=>cocok(v,u)).every(u=>v.u?.[u[0]]);$('kosongp').hidden=!!T;$('kosongp').textContent=v.status==='cek'?(semua?'Tidak ada temuan. Villa ini sudah rapi, jadi lebih baik cari villa lain.':'Pesan muncul di sini setelah ada jawaban Tidak.'):v.status==='kirim'?'Pesan muncul setelah ada yang Anda tandai Perlu dirapikan.':v.status==='klien'?'Rincian muncul setelah ada pekerjaan yang dicentang.':'Laporan muncul setelah Anda menjawab ceklisnya.';
+  const n=nomorWa(v.wa);$('wa').hidden=!(T&&n);if(n)$('wa').href=`https://wa.me/${n}?text=${encodeURIComponent(T)}`}
+ const B=(a,t,g)=>`<button class="b ${g||''}" type="button" data-a="${a}">${t}</button>`,L=$('lanjut'),b=batas(v);
+ const s=({cek:['Jawab pertanyaannya, lalu kirim pesan',T?'Setelah pesannya benar-benar terkirim, tekan tombol ini supaya hitungan harinya mulai.':'Pesannya tersusun sendiri dari jawaban Anda.',T?B('kirim','Sudah saya kirim'):''],
+ kirim:w?['Sudah '+TUNGGU+' hari atau lebih. Apa balasannya?','Kalau belum dibalas, cek satu bagian di bawah dan kirim satu pesan susulan.',B('tertarik','Tertarik')+B('tolak','Menolak','g')+(T?B('susul','Susulan sudah saya kirim','g'):'')+B('diam','Berhenti saja','g')]:['Tunggu balasan sampai '+(b?tgl(b):''),'Jangan kirim pesan lagi sebelum tanggal itu. Kalau sudah dibalas, pilih balasannya.',B('tertarik','Tertarik')+B('tolak','Menolak','g')],
+ susul:w?['Belum dibalas juga? Cukup sampai di sini','Pindah ke villa lain. Waktu Anda lebih berguna di sana.',B('diam','Berhenti')+B('tertarik','Ternyata tertarik','g')+B('tolak','Menolak','g')]:['Tunggu sekali lagi sampai '+(b?tgl(b):''),'Pesan susulan sudah terkirim. Tidak perlu mengirim apa pun.',B('tertarik','Tertarik')+B('tolak','Menolak','g')],
+ tertarik:['Balas hari ini, lalu cek lengkap bersama pemilik','Bagian terakhir perlu ditanyakan langsung ke pemilik.',B('klien','Pemilik setuju dibantu')+B('diam','Tidak jadi','g')],
+ klien:!v.setuju?['Kirim rincian, tunggu balasan Setuju','Isi biaya, uang muka, dan lamanya dulu. Jangan mulai bekerja sebelum pemilik membalas Setuju.',B('setuju','Pemilik sudah membalas Setuju')]:lk.length&&sl===lk.length?['Semua langkah selesai','Pastikan pelunasan sudah diterima dan akses sudah diserahkan ke pemilik.',B('beres','Tandai selesai')]:[`${sl} dari ${lk.length} langkah selesai`,'Disetujui '+tgl(v.setuju)+'. Kumpulkan bahan dulu, lalu kerjakan langkahnya berurutan.',''],
+ beres:['Pekerjaan selesai','Tanyakan kabarnya sebulan lagi. Itu waktu yang pas untuk menawarkan pekerjaan berikutnya.',B('klien','Ada pekerjaan baru')],
+ diam:['Selesai untuk villa ini','Kalau suatu hari pemiliknya menghubungi, buka lagi.',B('tertarik','Pemilik menghubungi saya')],
+ tolak:['Pemilik menolak. Jangan dihubungi lagi','Ucapkan terima kasih sekali, lalu lanjut ke villa lain.','']})[v.status];
+ const h=`<h2>${s[0]}</h2><p>${s[1]}</p>${s[2]?`<div class="r">${s[2]}</div>`:''}`;if(L.dataset.h!==h){L.innerHTML=h;L.dataset.h=h}
+}
+function teks(){const v=V[aktif];$('tks').innerHTML=TK.map((x,i)=>`<article><h3>${x[0]}</h3><p class="s">${x[1]}</p>${x[3]?`<div class="bh" role="group" aria-label="Bahasa">${[[2,'Indonesia'],[3,'Inggris']].map(([k,t])=>`<button type="button" data-b="${i}" data-l="${k}" aria-pressed="${bhs[i]===k}">${t}</button>`).join('')}</div>`:''}<p class="ps" id="t${i}">${E(isiT(x[bhs[i]],v))}</p><div class="r"><button class="b" type="button" data-s="t${i}">Salin</button></div></article>`).join('')}
+$('tks').addEventListener('click',e=>{const{b,l}=e.target.dataset;if(b){bhs[b]=+l;teks();$('tks').querySelector(`[data-b="${b}"][data-l="${l}"]`).focus()}});
+/* ---------- KARTU QR ---------- */
+function qr(x,s,X,Y,W){const q=qrcode(0,'M');q.addData(s,'Byte');q.make();const m=q.getModuleCount(),c=Math.floor(W/m),o=(W-c*m)/2;x.fillStyle='#08343d';for(let r=0;r<m;r++)for(let k=0;k<m;k++)if(q.isDark(r,k))x.fillRect(X+o+k*c,Y+o+r*c,c,c)}
+const slug=s=>s.toLowerCase().replace(/^kamar\s+/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
+const kamarQ=()=>{const a=$('kmr').value.split(',').map(x=>x.trim().replace(/^kamar\s+/i,'')).filter(slug);return[...new Map(a.map(x=>[slug(x),x])).values()].slice(0,60)};
+function lukis(km){
+ const c=document.createElement('canvas');c.width=1240;c.height=1748;const x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,1240,1748);x.fillStyle='#0d4a55';x.fillRect(0,0,1240,430);x.fillStyle='#ffc163';x.beginPath();x.arc(1040,430,150,Math.PI,0);x.fill();
+ const nm=$('nama').value.trim()||'Nama villa';let f=104;do x.font=`700 ${f}px Philosopher,Georgia,serif`;while(x.measureText(nm).width>1080&&(f-=4)>40);
+ x.fillStyle='#fff';x.fillText(nm,80,190);x.font='500 46px Figtree,sans-serif';x.fillText('Welcome · Selamat datang',80,270);if(km){let z=58;do x.font=`700 ${z}px Figtree,sans-serif`;while(x.measureText('Kamar '+km).width>760&&--z>26);x.fillStyle='#ffc163';x.fillText('Kamar '+km,80,365)}
+ let w=$('web').value.trim().replace(/[#].*$/,'').replace(/\/+$/,'');if(w&&!/^https?:\/\//.test(w))w='https://'+w;const es=s=>s.replace(/([\\;,":])/g,'\\$1'),P=$('sandi').value,S=$('ssid').value;
+ const sisi=(X,a,b,t)=>{x.textAlign='center';x.fillStyle='#08343d';x.font='700 58px Philosopher,serif';x.fillText(a,X+255,560);x.font='400 36px Figtree,sans-serif';x.fillText(b[0],X+255,622);x.fillText(b[1],X+255,670);if(t)qr(x,t,X,720,510);else{x.fillStyle='#b9cdcf';x.fillRect(X+20,740,470,470)}x.textAlign='left'};
+ try{sisi(80,'Guest Directory',['Panduan Tamu','Food, trips, help'],w&&w+'/#'+(km?'kamar-'+slug(km):'guest'));sisi(650,'WiFi',['Scan to connect','Scan untuk tersambung'],S&&`WIFI:T:${P?'WPA':'nopass'};S:${es(S)};${P?`P:${es(P)};`:''};`);$('gt').textContent=''}catch{$('gt').textContent='Isian terlalu panjang untuk QR.'}
+ x.fillStyle='#fff1dc';x.fillRect(0,1330,1240,418);x.fillStyle='#08343d';x.font='700 44px Figtree,sans-serif';x.fillText('No scanner? Tidak bisa scan?',80,1420);x.font='400 38px Figtree,sans-serif';
+ const br=(s,y)=>{let z=38;do x.font=`400 ${z}px Figtree,sans-serif`;while(x.measureText(s).width>1080&&--z>18);x.fillText(s,80,y)};br('Web: '+w.replace(/^https?:\/\//,''),1496);br('WiFi: '+S,1560);br('Password: '+(P||'-'),1624);
+ return c}
+function kartu(){const k=kamarQ(),p=k.includes($('lkmr').value)?$('lkmr').value:k[0]||'';$('lkmr').innerHTML=k.map(x=>`<option>${E(x)}</option>`).join('');$('lkmr').value=p;$('lk').hidden=k.length<2;$('gk').src=lukis(p).toDataURL('image/png');
+ const n=Math.ceil(k.length/4);$('lbr').innerHTML=Array.from({length:n},(_,i)=>`<button class="b g" type="button" data-lb="${i}">Unduh lembar cetak${n>1?' '+(i+1):''}</button>`).join('')}
+function lembar(i){const c=document.createElement('canvas');c.width=2480;c.height=3508;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,2480,3508);kamarQ().slice(i*4,i*4+4).forEach((k,n)=>x.drawImage(lukis(k),n%2*1240,(n>>1)*1754));x.strokeStyle='#b9cdcf';x.lineWidth=2;x.setLineDash([18,14]);x.beginPath();x.moveTo(1240,0);x.lineTo(1240,3508);x.moveTo(0,1754);x.lineTo(2480,1754);x.stroke();return c}
+function isiKartu(){const v=V[aktif];$('nama').value=v.nama;$('web').value=v.web||'';$('kmr').value=v.kamar||'';$('ssid').value=v.ssid||'';$('sandi').value='';$('gt').textContent='';kartu()}
+/* ---------- PINDAH HALAMAN DAN TOMBOL ---------- */
+function rute(){let h=location.hash.slice(1);if(!['daftar','cek','teks','kartu'].includes(h)||h!=='daftar'&&!V[aktif])h='daftar';if((h==='teks'||h==='kartu')&&!['klien','beres'].includes(V[aktif].status))h='cek';
+ for(const x of['daftar','cek','teks','kartu'])$('v-'+x).hidden=x!==h;document.querySelectorAll('nav a').forEach(a=>h==='daftar'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ daftar();if(h==='cek')cek();if(h==='teks')teks();if(h==='kartu')isiKartu()}
+addEventListener('hashchange',()=>{rute();scrollTo(0,0)});
+const ingat=()=>{try{sessionStorage.setItem('aktif',aktif||'')}catch{}};try{aktif=sessionStorage.getItem('aktif')||null}catch{}
+const bukaV=id=>{aktif=id;drafIns='';manIns=null;ingat();$('dtl').open=false;if(location.hash==='#cek'){rute();scrollTo(0,0)}else location.hash='cek'};
+const tanya=(j,p,y,f)=>{$('dj').textContent=j;$('dp').textContent=p;$('dy').textContent=y;$('dy').onclick=()=>{$('dlg').close();f()};$('dlg').showModal()};$('dn').onclick=()=>$('dlg').close();
+const baru=(nama,x={})=>{const id='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);V[id]={nama,lokasi:'',status:'cek',u:{},d:{},dibuat:new Date().toISOString(),...x};simpan(id);return id};
+const sama=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+$('tambah').onsubmit=e=>{e.preventDefault();const n=$('namabaru').value.trim(),P=$('pring');P.hidden=true;if(!siap)return;
+ if(!sama(n)){P.textContent='Tulis nama villanya dulu.';P.hidden=false;return $('namabaru').focus()}
+ const a=Object.entries(V).find(([,v])=>sama(v.nama)===sama(n));if(a){P.textContent=`${a[1].nama} sudah ada di daftar. Statusnya: ${ST[a[1].status]}.`;P.hidden=false;return}
+ $('namabaru').value='';bukaV(baru(n))};
+$('contoh').onclick=()=>bukaV(baru('Villa Contoh (latihan)',{lokasi:'Lombok Utara',unggul:'dekat pantai',u:{maps:'ya',web:'tidak',telp:'tidak',ota:'ya',ulas:'ragu'}}));
+$('ring').onclick=e=>{const b=e.target.closest('[data-k]');if(b){const k=+b.dataset.k;saring=saring===k?-1:k;daftar();$('ring').querySelector(`[data-k="${k}"]`).focus()}};
+$('dft').onclick=e=>{const b=e.target.closest('[data-id]');if(b)bukaV(b.dataset.id)};
+$('v-cek').addEventListener('change',e=>{const v=V[aktif],j=e.target.dataset.j,c=e.target.dataset.c;if(!v)return;
+ if(c){const[a,k]=c.split('.');(v[a]??={})[k]=e.target.checked;simpan(aktif);if(a==='p'){cek();$('p-'+k).focus()}else pesan();return}
+ if(j){const[a,k]=j.split('.');(v[a]??={})[k]=e.target.value;simpan(aktif);if(a==='u')document.querySelectorAll('[data-u]').forEach(f=>f.hidden=!cocok(v,U.find(u=>u[0]===f.dataset.u)));pesan()}
+ else if(e.target.id==='dalam'){v.dalam=e.target.value;simpan(aktif);cek();$('dalam').focus()}
+ else if(e.target.id==='e-status'){v.status=e.target.value;if(v.status==='kirim')v.kirim1??=kini();if(v.status==='susul'){v.kirim1??=kini();v.kirim2??=kini()}simpan(aktif);cek()}
+ else if(['e-nama','e-lokasi'].includes(e.target.id))cek()});
+$('v-cek').addEventListener('click',e=>{const t=e.target,v=V[aktif];if(!v)return;if(t.id==='cins')return catatIns();if(t.id==='bins')return $('fins').click();const h=t.dataset.hi;if(h)tanya('Hapus catatan ini?','Hanya catatannya yang dihapus. Folder di PC tidak berubah.','Hapus catatan',()=>{v.ins=(v.ins||[]).filter(x=>x.id!==h);if(!v.ins.length)delete v.ins;simpan(aktif);cek()})});
+$('v-cek').addEventListener('change',async e=>{if(e.target.id!=='fins')return;const b=[...e.target.files];e.target.value='';if(!b.length)return;if(b.some(x=>x.size>200000)){$('pins').textContent='Berkasnya terlalu besar. Pilih catatan-alat.json.';return}
+ let c='',m=null;for(const x of b){const t=await x.text();try{const y=JSON.parse(t);if(y?.sidikKonfigurasi)m=y;else c=t}catch{c=t}}if(!$('tins'))return;if(!c){$('pins').textContent='Pilih juga catatan-alat.json. Manifest saja tidak cukup.';return}drafIns=c;manIns=m;$('tins').value=c;$('pins').textContent=m?'Catatan dan manifest siap. Tekan Catat instalasi.':'Catatan siap. Tekan Catat instalasi.'});
+$('v-cek').addEventListener('input',e=>{const v=V[aktif],i=e.target.id;if(!v)return;if(i==='tins'){drafIns=e.target.value;manIns=null;return}
+ if(i==='sy'){saya=e.target.value.trim();simpan('saya')}else if(i==='puji'){v.puji=e.target.value;simpan(aktif)}else if(/^h-(biaya|dp|lama|rawat)$/.test(i)){v[i.slice(2)]=e.target.value;simpan(aktif)}
+ else if(/^e-(nama|lokasi|wa|web|unggul|catatan)$/.test(i)){const k=i.slice(2),x=e.target.value;if(k==='nama'&&!x.trim())return;v[k]=k==='catatan'?x:x.trim();simpan(aktif)}else return;pesan()});
+$('lanjut').onclick=e=>{const a=e.target.dataset.a,v=V[aktif];if(!a||!v)return;const lakukan=()=>{if(a==='setuju'){v.setuju=kini();v.pesan=rincian(v);simpan(aktif);cek();return scrollTo(0,0)}if(a==='klien'){if(v.status==='beres'){v.setuju='';v.p={};v.b={};v.k={}}else if(!v.p||!dipakai(v).length)v.p=Object.fromEntries(rekom(v).slice(0,2).map(x=>[x[0],true]))}if(a==='kirim'){v.kirim1=kini();v.pesan=umpan(v)}if(a==='susul'){v.kirim2=kini();v.pesan=susulan(v)}v.status=a;simpan(aktif);cek();scrollTo(0,0)};
+ if(a==='setuju'&&/\[(isi |nama Anda)/.test(rincian(v)))return tanya('Rincian belum lengkap','Biaya, uang muka, lama pengerjaan, atau nama Anda masih kosong.','Lengkapi',()=>$(['biaya','dp','lama'].map(k=>'h-'+k).find(i=>!$(i).value.trim())||'sy').focus());if(a==='setuju'&&!dipakai(v).length)return tanya('Belum ada pekerjaan','Centang dulu pekerjaan yang diminta pemilik.','Pilih pekerjaan',()=>$('p-maps').focus());
+ if(a==='kirim'&&!saya)return tanya('Nama Anda belum diisi','Pesannya masih berisi [nama Anda]. Isi dulu kolom Nama Anda.','Isi nama',()=>$('sy').focus());
+ if(a==='tolak')return tanya('Tandai menolak?','Villa ini pindah ke Selesai dan sebaiknya tidak dihubungi lagi.','Tandai menolak',lakukan);lakukan()};
+$('hapus').onclick=()=>{const id=aktif,v=V[id];tanya(`Hapus ${v.nama}?`,'Jawaban, catatan, dan tanggal kirimnya ikut terhapus dan tidak bisa dikembalikan.','Hapus villa',()=>{clearTimeout(tunda[id]);kotor.delete(id);delete V[id];if(db)kirimDb('villa/'+id,null);else segarkan(simpanLokal());aktif=null;ingat();location.hash='daftar'})};
+let tm;for(const i of['nama','web','kmr','ssid','sandi'])$(i).oninput=()=>{const v=V[aktif],m={web:'web',kmr:'kamar',ssid:'ssid'}[i];if(v&&m){v[m]=$(i).value.trim();simpan(aktif)}clearTimeout(tm);tm=setTimeout(kartu,250)};$('lkmr').onchange=kartu;
+document.addEventListener('click',async e=>{const s=e.target.dataset?.s;if(s)salin(e.target,$(s).textContent,$(s))});
+async function salin(b,t,el){const l=b.dataset.l??=b.textContent;let h='Tersalin';try{await navigator.clipboard.writeText(t)}catch{if(el){getSelection().selectAllChildren(el);h='Sudah diblok, tekan Salin'}else{$('tempel').value=t;$('tempel').select();h='Salin dari kotak di bawah'}}b.textContent=h;setTimeout(()=>b.textContent=l,2000)}
+$('cad').onclick=e=>{const v={...V};for(const id in bentrok)if(bentrok[id].lain&&id!=='_saya'&&V[id]){const l=tiru(bentrok[id].lain);l.nama=(l.nama+' (tab lain)').slice(0,70);v[(id+'b').slice(0,31)]=l}salin(e.target,JSON.stringify({skema:SKEMA,dicadangkan:new Date().toISOString(),v,saya}))};
+$('rsb').onclick=e=>{let l='';try{l=pindah&&localStorage.getItem(pindah)||''}catch{}salin(e.target,JSON.stringify({bermasalah:Object.fromEntries(Object.entries(rusak).map(([k,x])=>[k,x.v])),simpananLama:l||undefined}))};
+$('bt2').onclick=()=>putus('dua');$('btm').onclick=()=>{const l=bentrok[$('btr').dataset.id]?.lain;tanya($('btm').textContent+'?',l?'Isi dari tab lain untuk bagian yang berbeda akan diganti dan tidak bisa dikembalikan. '+$('btp').textContent.split('. ')[0]+'.':'Villa ini disimpan lagi dengan isi dari tab ini.',$('btm').textContent,()=>putus('ini'))};
+$('btl').onclick=()=>{const m=$('btr').dataset.id==='_saya'||V[$('btr').dataset.id];tanya($('btl').textContent+'?',m?'Perubahan di tab ini akan dibuang dan tidak bisa dikembalikan. '+$('btp').textContent.split('. ')[0]+'.':'Villa ini tidak jadi dihapus.',$('btl').textContent,()=>putus('lain'))};
+/* Semua diperiksa dulu. Satu saja bermasalah, tidak ada yang dimasukkan. */
+$('pulih').onclick=()=>{const H=$('hsl'),tolak=(j,a=[])=>{H.innerHTML=`<b>${E(j)}</b> Daftar Anda tidak berubah.${a.length?`<ul>${a.slice(0,20).map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:''}`};let x;if(!siap)return;
+ try{x=JSON.parse($('tempel').value)}catch{return tolak('Cadangan tidak terbaca. Salin ulang seluruh teksnya, dari tanda { sampai }.')}
+ if(!x||typeof x!=='object'||!x.v||typeof x.v!=='object'||Array.isArray(x.v))return tolak('Ini bukan cadangan dari alat ini.');if(x.skema!=null&&!(x.skema<=SKEMA))return tolak('Cadangan ini dibuat oleh versi alat yang lebih baru. Perbarui alatnya dulu.');
+ const s=[];if(x.dicadangkan!=null&&isNaN(Date.parse(x.dicadangkan)))s.push('Waktu cadangan (dicadangkan) bukan waktu yang benar');if(x.saya!=null&&typeof x.saya!=='string')s.push('Nama Anda (saya) harus berupa tulisan');
+ for(const[k,v]of Object.entries(x.v))for(const y of periksaV(k,v))s.push(`${typeof v?.nama==='string'&&v.nama||k}: ${y}`);if(s.length)return tolak(`Cadangan ditolak, ada ${s.length} bagian yang bermasalah.`,s);
+ const baruI=Object.entries(x.v).filter(([k])=>!V[k]),beda=Object.entries(x.v).filter(([k,v])=>V[k]&&J(V[k])!==J(v)).map(([,v])=>v.nama),lamaS=saya,gr={};for(const[k,v]of baruI){if(rusak[k]){try{localStorage.setItem(KUNCI+'-rusak-'+k,JSON.stringify(rusak[k].v))}catch{return tolak('Penyimpanan browser penuh atau ditolak.')}gr[k]=rusak[k];dasar[k]=J(rusak[k].v);delete rusak[k]}V[k]=v}if(x.saya&&!saya)saya=x.saya;
+ if(db){baruI.forEach(([k])=>simpan(k));if(saya!==lamaS)simpan('saya')}else if(baruI.length||saya!==lamaS){const h=simpanLokal();if(h===false){for(const[k]of baruI){delete V[k];if(gr[k]){rusak[k]=gr[k];delete dasar[k]}}saya=lamaS;daftar();return tolak('Penyimpanan browser penuh atau ditolak.')}segarkan(h)}
+ daftar();$('tempel').value='';H.textContent=(baruI.length?`${baruI.length} villa dikembalikan.`:'Tidak ada villa baru. Semua isi cadangan sudah ada di daftar.')+(beda.length?` ${beda.length} villa sudah ada dengan isi berbeda, jadi tidak diubah: ${beda.join(', ')}.`:'')};
+async function unduh(c,nm){const G=$('gt');G.textContent='';const d=window.claude?.use?await claude.use('downloads').catch(()=>null):null;
+ if(d)return c.toBlob(b=>d.save({filename:nm,data:b}).catch(()=>G.textContent='Gambar belum terunduh. Tekan tombolnya sekali lagi, lalu setujui.'));
+ if(window.claude)return G.textContent='Unduhan tidak tersedia di sini. Buka alat ini dari file zip di PC.';const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=nm;a.click()}
+const nmF=()=>slug($('nama').value)||'villa';$('undh').onclick=()=>{const k=kamarQ().length?$('lkmr').value:'';unduh(lukis(k),`kartu-${nmF()}${k?'-kamar-'+slug(k):''}.png`)};
+$('lbr').onclick=e=>{const i=e.target.dataset.lb;if(i!==undefined)unduh(lembar(+i),`lembar-cetak-${nmF()}-${+i+1}.png`)};
+const H=window.claude?.hot;H?.snapshot?.(()=>({aktif,nb:$('namabaru').value}));H?.ready?.(d=>{if(d?.aktif)aktif=d.aktif;if(d?.nb)$('namabaru').value=d.nb;if(siap)rute()});
+buka();document.fonts?.load('700 50px Philosopher').then(()=>document.fonts.load('500 40px Figtree')).then(()=>{if(!$('v-kartu').hidden)kartu()},()=>{});
+}
+</script>
+</body>
+</html>

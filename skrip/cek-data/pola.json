@@ -1,0 +1,68 @@
+[
+  {
+    "jenis": "kunci pribadi",
+    "pola": "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+    "abaikanHurufBesar": false,
+    "kontak": false
+  },
+  {
+    "jenis": "kunci Google",
+    "pola": "AIza[0-9A-Za-z_\\-]{30,}",
+    "abaikanHurufBesar": false,
+    "kontak": false
+  },
+  {
+    "jenis": "token GitHub",
+    "pola": "(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})",
+    "abaikanHurufBesar": false,
+    "kontak": false
+  },
+  {
+    "jenis": "kunci API",
+    "pola": "\\bsk-[A-Za-z0-9_\\-]{20,}",
+    "abaikanHurufBesar": false,
+    "kontak": false
+  },
+  {
+    "jenis": "kunci AWS",
+    "pola": "\\bAKIA[0-9A-Z]{16}\\b",
+    "abaikanHurufBesar": false,
+    "kontak": false
+  },
+  {
+    "jenis": "token bot Telegram",
+    "pola": "\\b\\d{8,10}:[A-Za-z0-9_\\-]{35}\\b",
+    "abaikanHurufBesar": false,
+    "kontak": false
+  },
+  {
+    "jenis": "token JWT",
+    "pola": "\\beyJ[A-Za-z0-9_\\-]{10,}\\.[A-Za-z0-9_\\-]{10,}\\.[A-Za-z0-9_\\-]{5,}",
+    "abaikanHurufBesar": false,
+    "kontak": false
+  },
+  {
+    "jenis": "password atau token tertulis",
+    "pola": "[\"\\']?(?:password|passwd|pwd|sandi|secret|token|api[_-]?key)[\"\\']?\\s*[:=]\\s*[\"\\'][^\"\\'\\s]{4,}[\"\\']",
+    "abaikanHurufBesar": true,
+    "kontak": false
+  },
+  {
+    "jenis": "kode WiFi",
+    "pola": "WIFI:T:[A-Z]+;S:[^;$]+;P:[^;$]+;",
+    "abaikanHurufBesar": false,
+    "kontak": false
+  },
+  {
+    "jenis": "nomor telepon",
+    "pola": "(?<![\\d.])(?:\\+?62|0)8\\d{8,11}(?!\\d)",
+    "abaikanHurufBesar": false,
+    "kontak": true
+  },
+  {
+    "jenis": "alamat email",
+    "pola": "[A-Za-z0-9._%+\\-]+@[A-Za-z0-9\\-]+\\.[A-Za-z]{2,}",
+    "abaikanHurufBesar": false,
+    "kontak": true
+  }
+]

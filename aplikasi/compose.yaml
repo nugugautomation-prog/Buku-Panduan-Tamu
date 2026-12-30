@@ -1,0 +1,13 @@
+services:
+  panduan-tamu:
+    build:
+      context: ..
+      dockerfile: aplikasi/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    user: "${UID_SAYA:-1000}:${GID_SAYA:-1000}"
+    ports:
+      - "8080:8080"
+    volumes:
+      # Data penginapan ada di luar proyek, di folder rumah Anda. Buat foldernya dulu.
+      - ${HOME}/panduan-tamu-data:/data

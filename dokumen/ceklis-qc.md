@@ -1,0 +1,22 @@
+# Ceklis sebelum tayang
+
+- [ ] Paket sesuai yang dibeli, dan bagian lain tidak tampil
+- [ ] Folder dibuat dengan Client Generator, dan `manifest.json` ada
+- [ ] `qc-hasil.mjs --bahan` dijalankan ulang, semua baris Lolos
+- [ ] Semua WARNING di `laporan-qc.md` sudah dibahas dengan pemilik
+- [ ] Instalasi sudah dicatat di alat internal, dan paketnya sama dengan yang dibeli
+- [ ] Tombol WhatsApp: nomor dan pesannya benar
+- [ ] Pesan dari Guest Directory masuk ke HP resepsionis, dan tombol teleponnya benar
+- [ ] Semua link OTA dan Google Maps terbuka
+- [ ] Harga, jam sarapan, jam check-out, dan waktu tempuh sudah dicek pemilik
+- [ ] Menu, harga, dan bahan pemicu alergi sudah dicek pemilik
+- [ ] Tempat wisata masih buka, waktu tempuhnya sudah diukur
+- [ ] Nomor darurat dan klinik terdekat sudah dicek setempat
+- [ ] Foto yang tampil foto asli, bukan ilustrasi
+- [ ] Tulisan "Contoh desain" dan "Gambar contoh" sudah hilang, dan tidak ada "Belum dipastikan foto asli"
+- [ ] Logo, warna, dan nama benar, dan tulisannya terbaca di mode terang dan gelap
+- [ ] Judul tab dan pratinjau link di WhatsApp memakai nama penginapan
+- [ ] Pemilik mengizinkan semua foto yang dipakai
+- [ ] QR di kartu cetak sudah dicoba dengan HP lain
+- [ ] `cek-isi.py --tayang` sudah dijalankan dan hasilnya dibaca
+- [ ] Yang diunggah hanya isi folder `web`. Manifest, laporan, dan catatan tidak ikut

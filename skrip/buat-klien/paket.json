@@ -1,0 +1,65 @@
+{
+  "keterangan": "Satu-satunya daftar data tiap paket. Dipakai generator, cek-klien.mjs, dan qc-hasil.mjs. Bagian yang tidak ada di sini tidak ikut ke klien.",
+  "paket": {
+    "website_only": { "nama": "Accommodation Website", "bagian": ["web"] },
+    "guest_directory_only": { "nama": "Digital Guest Directory", "bagian": ["tamu"] },
+    "complete": { "nama": "Complete", "bagian": ["web", "tamu"] }
+  },
+  "bagian": {
+    "web": { "nama": "Web penginapan", "fitur": "web-penginapan" },
+    "tamu": { "nama": "Panduan Tamu", "fitur": "panduan-tamu" }
+  },
+  "bentuk": {
+    "teks": "tulisan", "dwi": "tulisan dua bahasa", "angka": "angka", "harga": "angka atau tulisan", "ya": "true atau false",
+    "gambar": "alamat gambar", "foto": "alamat foto yang wajib punya status", "html": "ditulis ke HTML, tidak ke villa.js", "buang": "dikenal, tetapi tidak pernah ikut ke klien"
+  },
+  "data": {
+    "paket": { "untuk": ["web", "tamu"], "bentuk": "teks" },
+    "contoh": { "untuk": ["web", "tamu"], "bentuk": "ya" },
+    "nama": { "untuk": ["web", "tamu"], "bentuk": "teks" },
+    "satuKamar": { "untuk": ["tamu"], "bentuk": "ya" },
+    "bahasaUtama": { "untuk": ["web", "tamu"], "bentuk": "teks" },
+    "tema": { "untuk": ["web", "tamu"], "bentuk": {
+      "namaPendek": "teks", "logo": "gambar", "favicon": "gambar", "huruf": "teks", "tombol": "teks", "ilustrasi": "buang", "produk": "buang",
+      "warna": { "utama": "teks", "sekunder": "teks", "aksen": "teks", "latar": "teks", "teks": "teks" } } },
+    "metadata": { "untuk": ["web", "tamu"], "bentuk": {
+      "judul": "dwi", "deskripsi": "html", "ogJudul": "html", "ogDeskripsi": "html", "ogGambar": "html", "alamat": "html" } },
+    "fasilitas": { "untuk": ["web", "tamu"], "bentuk": { "daftar": "dwi" } },
+
+    "whatsapp": { "untuk": ["web"], "bentuk": "teks" },
+    "telepon": { "untuk": ["web"], "bentuk": "teks" },
+    "maps": { "untuk": ["web"], "bentuk": "teks" },
+    "fotoUtama": { "untuk": ["web"], "bentuk": { "foto": "foto", "contoh": "ya", "ket": "dwi" } },
+    "slogan": { "untuk": ["web"], "bentuk": "dwi" },
+    "ringkas": { "untuk": ["web"], "bentuk": "dwi" },
+    "profil": { "untuk": ["web"], "bentuk": "dwi" },
+    "ota": { "untuk": ["web"], "bentuk": { "daftar": { "nama": "teks", "link": "teks" } } },
+    "kamar": { "untuk": ["web"], "bentuk": { "daftar": { "nama": "dwi", "foto": "foto", "contoh": "ya", "gambar": "buang", "orang": "angka", "harga": "harga", "isi": "dwi" } } },
+    "galeri": { "untuk": ["web"], "bentuk": { "daftar": { "foto": "foto", "jenis": "teks", "contoh": "ya", "ket": "dwi" } } },
+    "jarak": { "untuk": ["web"], "bentuk": { "daftar": { "ke": "dwi", "menit": "angka", "cara": "dwi" } } },
+    "tanya": { "untuk": ["web"], "bentuk": { "daftar": { "q": "dwi", "a": "dwi" } } },
+
+    "sampul": { "untuk": ["tamu"], "bentuk": { "foto": "foto", "contoh": "ya" } },
+    "waResepsionis": { "untuk": ["tamu"], "bentuk": "teks" },
+    "telResepsionis": { "untuk": ["tamu"], "bentuk": "teks" },
+    "penting": { "untuk": ["tamu"], "bentuk": { "daftar": { "j": "dwi", "i": "dwi" } } },
+    "caraPakai": { "untuk": ["tamu"], "bentuk": { "daftar": { "q": "dwi", "a": "dwi", "foto": "foto", "contoh": "ya" } } },
+    "aturan": { "untuk": ["tamu"], "bentuk": { "daftar": "dwi" } },
+    "menuInfo": { "untuk": ["tamu"], "bentuk": "dwi" },
+    "menu": { "untuk": ["tamu"], "bentuk": { "daftar": { "kelompok": "dwi", "isi": { "daftar": { "n": "dwi", "i": "dwi", "harga": "harga", "foto": "foto", "contoh": "ya" } } } } },
+    "wisata": { "untuk": ["tamu"], "bentuk": { "daftar": { "n": "dwi", "jenis": "teks", "menit": "angka", "cari": "teks", "i": "dwi", "tip": "dwi", "foto": "foto", "contoh": "ya" } } },
+    "transportasi": { "untuk": ["tamu"], "bentuk": { "daftar": { "n": "dwi", "i": "dwi", "harga": "harga" } } },
+    "minta": { "untuk": ["tamu"], "bentuk": { "daftar": "dwi" } },
+    "darurat": { "untuk": ["tamu"], "bentuk": { "daftar": { "j": "dwi", "n": "teks" } } }
+  },
+  "alamatHalaman": { "web": ["home", "rooms", "photos", "location", "faqs", "about", "book"], "tamu": ["guest", "info", "menu", "trips", "help", "emergency"] },
+  "namaContoh": ["Nama Penginapan", "Villa Kelapa Miring", "Guesthouse Bukit Hijau", "Hospitality Digital"],
+  "sidikGambarContoh": [
+    "abd5f30d070607bdfd1aa32d6e22d2c0753343f14181f2aa073be8f42347e2db",
+    "0725b733a5de3d0e7dacf9d7899a1185a67a9c900cf1bae34187eda8b09e9f15",
+    "eaedd4af8bdb311aed653d0627b354a5fb1b1407980db96a379ee11edf3bff7f",
+    "3a7a19ea261c255b273e3a1dc97a5da31b1f735662031b58a48e6872f77cbabd",
+    "e8893f0a0a7419d79634b1066f7e54d53fed494b7c43beb86c89cd6a14752751",
+    "1a76290285909bce93d50d1f84cf76974ac48c0fe0a7d2d41f34bc3b0753d36a"
+  ]
+}

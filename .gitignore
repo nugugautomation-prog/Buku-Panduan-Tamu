@@ -1,0 +1,31 @@
+# Data calon klien dan cadangan alat audit
+cadangan*/
+*cadangan*.json
+*cadangan*.txt
+*.bak
+data-prospek*
+
+# Kartu QR berisi password WiFi
+kartu-*.png
+lembar-cetak-*.png
+
+# Folder klien punya repo sendiri, jangan masuk ke proyek induk
+klien-*/
+
+# Rahasia
+.env
+.env.*
+*.key
+*.pem
+*token*
+*rahasia*
+*password*
+
+# Berkas sementara
+*.zip
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
