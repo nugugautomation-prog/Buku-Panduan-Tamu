@@ -1,5 +1,12 @@
 # Catatan versi
 
+## 0.19.0, 1 Januari 2027
+
+- Kartu kamar: QR ketiga untuk ulasan Google, tampil bila Link ulasan Google diisi. Tanpa link, kartunya tetap seperti sebelumnya.
+- Halaman tamu: halaman ulasan (`#ulasan`) yang dibuka QR itu. Link Google bisa diganti lewat Online-kan, tanpa mencetak ulang kartu.
+- Tab Tayang: Pesan WA check-out dalam bahasa Indonesia dan Inggris, siap disalin atau dibuka di WhatsApp. Aplikasi tidak mengirim sendiri.
+- Ulasan di Booking.com, Airbnb, dan Agoda belum ditangani.
+
 ## 0.18.0, 1 Januari 2027
 
 - Audit: villa yang tertarik, klien, atau beres punya tombol Buat Panduan Tamu. Nama, daftar kamar, dan nama WiFi langsung terisi. Nomor WA pemilik tidak disalin, karena nomor resepsionis bisa berbeda.

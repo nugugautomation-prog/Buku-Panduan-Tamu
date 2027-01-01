@@ -93,7 +93,7 @@ const status = t => { $('#status').textContent = t; };
 let sibuk = 0;
 const kerja = fn => async (...a) => { sibuk++; try { return await fn(...a); } finally { sibuk--; } };
 const tahan = () => status('Tunggu sampai pekerjaan ini selesai.');
-const tandai = () => { berubah = true; status('Belum disimpan'); $('#hasil-lihat')?.replaceChildren(); if ($('#kartu img')) isiKartu(); queueMicrotask(rapikan); };
+const tandai = () => { berubah = true; status('Belum disimpan'); $('#hasil-lihat')?.replaceChildren(); if ($('#kartu img')) isiKartu(); isiPesan(); queueMicrotask(rapikan); };
 /* Satu perubahan terakhir bisa dibatalkan. Tawarannya hilang saat pindah bagian atau saat ada hapusan berikutnya. */
 function tawarkanBatal(teks, kembalikan) {
   $('#batal')?.remove(); if (!teks) return;
@@ -295,8 +295,8 @@ function tampilForm() {
   });
   const milik = (tab, e) => { e.dataset.tab = tab; return e; };
   $('#isi').replaceChildren(milik('isi', kotakMaju()), milik('isi', kotakBantuan()), ...bagian, milik('lihat', kotakLihat()),
-    milik('tayang', buat('section', { id: 'online', 'aria-live': 'polite' })), milik('tayang', buat('section', { id: 'kartu' })), milik('tayang', kotakHapus()));
-  isiKartu();
+    milik('tayang', buat('section', { id: 'online', 'aria-live': 'polite' })), milik('tayang', buat('section', { id: 'kartu' })), milik('tayang', buat('section', { id: 'pesan-ulasan' })), milik('tayang', kotakHapus()));
+  isiKartu(); isiPesan();
   tulisEn(); terapkan(); rapikan(); muatOnline();
 }
 
@@ -354,7 +354,7 @@ async function aksiOnline(aksi, tanya, jadi) { if (confirm(tanya)) { kotakPesan(
 
 /* Kartu kamar: hanya bila panduan sedang online, supaya QR yang dicetak pasti bisa dibuka. */
 function isiKartu(...isi) {
-  $('#kartu').replaceChildren(buat('h2', {}, 'Kartu kamar'), buat('p', {}, 'Lembar A4 berisi 4 kartu, dengan QR Panduan Tamu dan WiFi.'),
+  $('#kartu').replaceChildren(buat('h2', {}, 'Kartu kamar'), buat('p', {}, linkUlasan(isian.ulasanGoogle) ? 'Lembar A4 berisi 4 kartu, dengan QR Panduan Tamu, WiFi, dan ulasan Google.' : 'Lembar A4 berisi 4 kartu, dengan QR Panduan Tamu dan WiFi. Isi Link ulasan Google di Data dasar kalau ingin ada QR ulasan.'),
     buat('button', { type: 'button', id: 'cetak', onclick: cetakKartu }, 'Cetak kartu kamar'), ...isi);
 }
 const catatKartu = t => isiKartu(buat('p', { role: 'alert' }, t));
@@ -364,15 +364,37 @@ async function cetakKartu() {
     if (!await simpan()) return; await muatOnline(); if (slug !== di) return;
     const s = online?.status; status('');
     if (!s?.aktif || s.jeda || online.takTahu) return catatKartu('Online-kan dulu. QR di kartu harus menuju panduan yang sudah bisa dibuka.');
+    const ulasan = linkUlasan(isian.ulasanGoogle);
+    if (ulasan && online.berubah) return catatKartu('Ada perubahan yang belum online. Tekan Online-kan dulu, supaya QR ulasan di kartu langsung bisa dipakai.');
     const { pakai, lewat } = daftarKamar(isian.kamar);
     if (!pakai.length) return catatKartu('Isi dulu nomor kamar di bagian "Kamar dan WiFi".');
-    const lembar = lembarKartu({ nama: isian.nama, warna: isian.warna, wifi: isian.wifi, alamat: s.alamat }, pakai);
+    const lembar = lembarKartu({ nama: isian.nama, warna: isian.warna, wifi: isian.wifi, alamat: s.alamat, ulasan }, pakai);
     isiKartu(buat('p', {}, `${pakai.length} kartu, ${lembar.length} lembar A4. Cetak satu dulu, lalu coba scan dengan HP.`),
       lewat.length ? buat('p', { role: 'alert' }, `Tidak dibuatkan kartu karena kembar atau tidak terbaca: ${lewat.join(', ')}`) : '',
       buat('button', { type: 'button', className: 'utama', onclick: () => window.print() }, 'Cetak sekarang'),
       ...lembar.flatMap((src, i) => [buat('img', { src, alt: `Lembar kartu ${i + 1}` }), buat('a', { href: src, download: `kartu-${di}-${i + 1}.png` }, `Unduh lembar ${i + 1}`)]));
   } catch { status(''); catatKartu('Kartu gagal dibuat. Muat ulang halaman, lalu coba lagi.'); }
   finally { const t = $('#cetak'); if (t) t.disabled = false; }
+}
+
+/* Pesan check-out: memakai link Google langsung, dan tidak pernah dikirim sendiri. */
+const PESAN = {
+  id: (n, l) => `Halo, terima kasih sudah menginap di ${n}.\n\nKalau ada waktu sebentar, mohon ceritakan pengalaman menginapnya di Google, apa adanya. Ulasan Anda membantu tamu berikutnya dan membantu kami jadi lebih baik:\n${l}\n\nKalau ada barang yang tertinggal, balas saja pesan ini.`,
+  en: (n, l) => `Hello, thank you for staying at ${n}.\n\nIf you have a moment, please share your honest experience on Google. Your review helps future guests and helps us improve:\n${l}\n\nIf you left anything behind, just reply to this message.`,
+};
+let bahasaPesan = 'id';
+function isiPesan() {
+  const kotak = $('#pesan-ulasan'); if (!kotak) return; const link = linkUlasan(isian.ulasanGoogle), judul = [buat('h2', {}, 'Pesan WA check-out')];
+  if (!link) return kotak.replaceChildren(...judul, buat('p', {}, isian.ulasanGoogle?.trim() ? 'Link ulasan di Data dasar bukan link Google. Salin ulang dari profil Google Maps.' : 'Isi Link ulasan Google di Data dasar dulu. Setelah itu pesannya siap disalin.'));
+  const teks = buat('textarea', { id: 'teks-pesan', rows: 14, value: PESAN[bahasaPesan](isian.nama.trim(), link) }), kabar = buat('p', { role: 'status' });
+  teks.setAttribute('aria-label', 'Isi pesan');
+  const pilih = (k, n) => { const e = buat('button', { type: 'button', onclick: () => { bahasaPesan = k; isiPesan(); } }, n); e.setAttribute('aria-pressed', k === bahasaPesan); return e; };
+  kotak.replaceChildren(...judul, buat('p', {}, 'Kirim ke semua tamu di hari check-out, bukan hanya yang puas. Jangan menawarkan hadiah atau diskon.'),
+    buat('div', { className: 'aksi' }, pilih('id', 'Indonesia'), pilih('en', 'Inggris')), teks,
+    buat('div', { className: 'aksi' }, buat('button', { type: 'button', id: 'salin-pesan', className: 'utama', onclick: async () => {
+      let ok = false; try { await navigator.clipboard.writeText(teks.value); ok = true; } catch { teks.select(); ok = document.execCommand('copy'); }
+      kabar.textContent = ok ? 'Pesan disalin.' : 'Belum tersalin. Tekan lama tulisannya, lalu pilih Salin.';
+    } }, 'Salin pesan'), buat('button', { type: 'button', id: 'buka-wa', onclick: () => window.open(`https://wa.me/?text=${encodeURIComponent(teks.value)}`, '_blank', 'noopener') }, 'Buka WhatsApp')), kabar);
 }
 
 /* Hapus penginapan: nama harus diketik ulang. Halaman di Cloudflare ikut dihapus. */

@@ -117,6 +117,12 @@ with sync_playwright() as p:
         return h
     L1 = 'https://g.page/r/Cabc123/review'; h1 = tamu(L1)
     cek('tamu: tombol ulasan di halaman depan dan info, dua bahasa', lambda: h1['id', 'guest'] == (('Beri ulasan di Google', L1), True) and h1['en', 'guest'] == (('Review us on Google', L1), True) and h1['id', 'info'][0] and h1['en', 'info'][0] or print(h1))
+    def hal(link):
+        tamu(link); c = b.new_context(viewport={'width': 375, 'height': 800}, locale='id-ID', storage_state=hp.context.storage_state()); g = c.new_page(); g.on('pageerror', lambda e: er.append(str(e))); g.goto(A + '/contoh/villa-senja/#ulasan'); g.wait_for_timeout(500)
+        if len(sys.argv) > 1 and link: g.screenshot(path=sys.argv[1] + '-ulasan.png')
+        r = g.is_visible('#ulg') and (g.inner_text('#pj'), g.get_attribute('#ulg', 'href')), g.is_visible('#hub'); c.close(); return r
+    cek('halaman ulasan dari QR: judul dan link benar', lambda: hal(L1) == (('Bagaimana menginapnya?', L1), False))
+    cek('halaman ulasan tanpa link: kembali ke halaman depan', lambda: hal('') == (False, True))
     for nm, x in (('kosong', {'link': ''}), ('isian lama tanpa kolom', {'link': '', 'lama': True})): cek(f'tamu: link {nm}, tombol tidak tampil', lambda x=x: (lambda h: isinstance(h, dict) and not any(y[0] for y in h.values()) or print(h))(tamu(**x)))
     for x in ('https://g.page.jahat.example/r/x', 'javascript:alert(1)', 'http://g.page/r/x', 'https://jahat.example/google.com/'): cek(f'link bukan Google ditolak: {x[:34]}', lambda x=x: (lambda h: isinstance(h, list) and 'Link ulasan Google' in h[0] or print(h))(tamu(x)))
     def pisah(): q = Klien().masuk(); a = q.j('POST', '/api/villa-senja/hapus', {'setuju': 'Villa Senja'})[1]['berhasil']; status(hp, 'tertarik'); hp.wait_for_selector('#pdt:has-text("sudah dihapus")'); return a and 'Villa Senja' in di_server()

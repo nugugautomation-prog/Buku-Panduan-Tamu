@@ -53,7 +53,7 @@
     "minta": { "untuk": ["tamu"], "bentuk": { "daftar": "dwi" } },
     "darurat": { "untuk": ["tamu"], "bentuk": { "daftar": { "j": "dwi", "n": "teks" } } }
   },
-  "alamatHalaman": { "web": ["home", "rooms", "photos", "location", "faqs", "about", "book"], "tamu": ["guest", "info", "menu", "trips", "help", "emergency"] },
+  "alamatHalaman": { "web": ["home", "rooms", "photos", "location", "faqs", "about", "book"], "tamu": ["guest", "info", "menu", "trips", "help", "emergency", "ulasan"] },
   "namaContoh": ["Nama Penginapan", "Villa Kelapa Miring", "Guesthouse Bukit Hijau", "Hospitality Digital"],
   "sidikGambarContoh": [
     "abd5f30d070607bdfd1aa32d6e22d2c0753343f14181f2aa073be8f42347e2db",

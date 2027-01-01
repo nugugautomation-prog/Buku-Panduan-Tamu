@@ -59,6 +59,8 @@ Halaman tamu bisa dibuka siapa saja yang tahu alamatnya, tetapi diminta tidak mu
 
 Isi **Kamar dan WiFi** di tab Isi, lalu di tab **Tayang** tekan **Online-kan**, kemudian **Cetak kartu kamar**. Cetak satu lembar dulu di ukuran A4 tanpa diperkecil, scan dengan HP, baru cetak sisanya. Kalau nama WiFi atau kamar berubah, cetak ulang. Kalau hanya isi panduan yang berubah, cukup Online-kan lagi.
 
+Supaya kartu punya **QR ulasan Google**, isi **Link ulasan Google** di Data dasar, lalu tekan **Online-kan** sebelum mencetak. Kalau link itu nanti berubah, cukup Online-kan lagi. Di bawahnya ada **Pesan WA check-out** untuk disalin. Kirim ke semua tamu, tanpa hadiah atau diskon.
+
 ## Memperbarui
 
 Dari PC: ulangi langkah 1 dan 2 (tanpa `nano`). Data di `~/panduan-tamu-data` tidak disentuh.

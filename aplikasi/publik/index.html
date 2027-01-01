@@ -61,13 +61,13 @@ button.cepat{font-weight:400;border-color:var(--garis)}
 :focus-visible,label.tombol:focus-within{outline:3px solid var(--fokus);outline-offset:2px}
 ::placeholder{color:var(--contoh-isi)}
 select,input[type=checkbox],input[type=color],label:has(>input[type=checkbox]){cursor:pointer}
-#online,#kartu,#bantuan,#lihat-kotak,#hapus-kotak{background:var(--kertas);border:1px solid var(--garis);border-radius:14px;padding:4px 16px 16px;margin-top:12px}
-#online h2,#kartu h2,#bantuan h2,#lihat-kotak h2,#hapus-kotak h2{margin:12px 0 4px;font-size:19px}
-#online p,#kartu p,#hapus-kotak p{margin:4px 0 8px;overflow-wrap:anywhere}#bantuan p,#lihat-kotak p{margin:4px 0 12px}
+#online,#kartu,#pesan-ulasan,#bantuan,#lihat-kotak,#hapus-kotak{background:var(--kertas);border:1px solid var(--garis);border-radius:14px;padding:4px 16px 16px;margin-top:12px}
+#online h2,#kartu h2,#pesan-ulasan h2,#bantuan h2,#lihat-kotak h2,#hapus-kotak h2{margin:12px 0 4px;font-size:19px}
+#online p,#kartu p,#pesan-ulasan p,#hapus-kotak p{margin:4px 0 8px;overflow-wrap:anywhere}#bantuan p,#lihat-kotak p{margin:4px 0 12px}
 #online a,#kartu a{display:inline-block;padding:10px 0}
 #kartu img{display:block;width:100%;height:auto;aspect-ratio:2480/3508;border:1px solid var(--garis);margin-top:14px}
 @media print{@page{size:A4;margin:0}body:has(#kartu img){background:var(--kertas)}body:has(#kartu img) :is(header,#bar,#galat,#isi>:not(#kartu),#kartu>:not(img)){display:none}body:has(#kartu img) main{max-width:none;margin:0;padding:0}body:has(#kartu img) #kartu{border:0;padding:0;margin:0}body:has(#kartu img) #kartu img{width:210mm;height:297mm;border:0;margin:0;break-after:page}}
-#hapus-kotak{margin-top:40px}#hapus,button#hapus:hover:not(:disabled){border-color:var(--bahaya);color:var(--bahaya)}#hapus:hover:not(:disabled){background:var(--bahaya-latar)}
+#pesan-ulasan textarea{margin:10px 0}#pesan-ulasan [aria-pressed=true]{font-weight:700;border-width:2px}#hapus-kotak{margin-top:40px}#hapus,button#hapus:hover:not(:disabled){border-color:var(--bahaya);color:var(--bahaya)}#hapus:hover:not(:disabled){background:var(--bahaya-latar)}
 #cadangan-kotak{border-top:1px solid var(--garis);margin-top:28px}#cadangan-kotak h2{margin:16px 0 4px;font-size:19px}#cadangan-kotak p{margin:4px 0 12px}
 #daftar{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
 #daftar li{display:flex;min-width:0}#daftar button{width:100%;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;padding:0;overflow:hidden;text-align:left;border:1px solid var(--garis);border-radius:14px;color:inherit}

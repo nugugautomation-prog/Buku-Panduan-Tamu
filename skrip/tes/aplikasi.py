@@ -464,6 +464,21 @@ with sync_playwright() as p:
         g.emulate_media(media='print'); ok = g.locator('#kartu img').first.is_visible() and not g.locator('#simpan').is_visible() and not g.locator('#online').is_visible(); g.emulate_media(media='screen'); return ok
     cek('kartu: saat dicetak hanya lembar kartu yang tampil', cetak_)
     cek('kartu: 375px tidak bergeser, tanpa kesalahan', lambda: g.evaluate('document.documentElement.scrollWidth') <= 375 and not er)
+    LU = 'https://g.page/r/Cabc123/review'
+    cek('pesan check-out: tanpa link, diminta mengisi', lambda: 'Isi Link ulasan' in g.inner_text('#pesan-ulasan') and g.locator('#teks-pesan').count() == 0)
+    def belum(): atur(ulasanGoogle=LU); g.reload(); g.wait_for_selector('#mati'); g.click('#cetak'); g.wait_for_selector('#kartu:has-text("Tekan Online-kan dulu")'); return g.locator('#kartu img').count() == 0
+    cek('kartu ulasan: link belum online, kartu ditahan', belum)
+    def potong(a, x, y, w): return cv2.QRCodeDetectorAruco().detectAndDecode(cv2.copyMakeBorder(a[y:y + w, x:x + w], 40, 40, 40, 40, cv2.BORDER_CONSTANT, value=(255, 255, 255)))[0]
+    def bertiga():
+        g.click('#terbit'); g.wait_for_function("document.querySelector('#status').textContent==='Sudah online.'", timeout=60000); g.click('#cetak'); g.wait_for_selector('#kartu img'); a = baca(0); cv2.imwrite(os.environ.get('FOTO_ULASAN') or str(tmp / 'kartu-ulasan.png'), a)
+        return [potong(a, X, Y + 505, 470) for X, Y in ((100, 0), (1340, 0), (100, 1754))] == [AK + '/#kamar-1', AK + '/#kamar-2', AK + '/#kamar-3'] and potong(a, 670, 505, 470).startswith('WIFI:T:WPA;') and all(potong(a, X + 820, Y + 1060, 320) == AK + '/#ulasan' for X in (0, 1240) for Y in (0, 1754))
+    cek('kartu ulasan: tiga QR terbaca di tiap kartu', bertiga)
+    def pesan_():
+        t = g.input_value('#teks-pesan'); g.click('#pesan-ulasan button:has-text("Inggris")'); e = g.input_value('#teks-pesan'); g.evaluate('window.open = u => { window.dibuka = u }'); g.click('#buka-wa'); u = g.evaluate('window.dibuka'); g.click('#salin-pesan'); g.wait_for_selector('#pesan-ulasan:has-text("Pesan disalin")')
+        if os.environ.get('FOTO_PESAN'): g.locator('#pesan-ulasan').screenshot(path=os.environ['FOTO_PESAN'])
+        return LU in t and 'Villa Kartu' in t and 'thank you for staying at Villa Kartu' in e and LU in e and u.startswith('https://wa.me/?text=Hello') and g.evaluate('document.documentElement.scrollWidth') <= 375 and not er
+    cek('pesan check-out: dua bahasa, disalin, dan dibuka di WhatsApp', pesan_)
+    atur(ulasanGoogle=''); g.reload(); g.wait_for_selector('#mati')
     def tanpa_wifi():
         bagian(g, 'kamar'); g.fill('[data-k="wifi.nama"]', ''); tab(g, 'tayang'); g.click('#cetak'); g.wait_for_function('document.querySelectorAll("#kartu img").length == 2 && !document.querySelector("#cetak").disabled'); g.wait_for_timeout(300); a = baca(0); return qr_di(a, 365, 720) == AK + '/#kamar-1'
     cek('kartu: tanpa WiFi, QR panduan di tengah', tanpa_wifi)

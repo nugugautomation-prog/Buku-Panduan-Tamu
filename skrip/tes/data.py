@@ -66,6 +66,8 @@ with sync_playwright() as p:
     cek('Hanya resepsionis terisi: web mati, pesan kamar jalan', lambda: (lambda d: mati(buka(d)) and '6282222222222' in minta(d))(ganti(K, '0811-1111-1111', '')))
     A = (R / 'alat-internal/index.html').read_text(encoding='utf-8'); T = (R / 'template/index.html').read_text(encoding='utf-8'); M = CEK.read_text(encoding='utf-8'); at = lambda s, k: re.search(rf'const {k}=.*', s)[0].split('//')[0].strip()
     cek('Aturan nomor sama di template, alat internal, dan pemeriksa', lambda: at(T, 'nomorWa') == at(M, 'nomorWa') == at(A, 'nomorWa') and at(T, 'nomorTel') == at(M, 'nomorTel'))
+    BL = lambda f: re.search(r'const linkUlasan=(.+)', (R / f).read_text(encoding='utf-8'))[1]
+    cek('Aturan link ulasan sama di template, kartu, dan pemeriksa', lambda: BL('template/index.html') == BL('aplikasi/publik/kartu.js') == BL('skrip/cek-data/cek-klien.mjs'))
     print('--- T06 bagian yang tidak ada')
     for k in ('ota', 'fasilitas', 'jarak', 'tanya', 'galeri', 'profil', 'menuInfo', 'menu', 'wisata', 'penting', 'minta', 'caraPakai', 'darurat', 'aturan', 'transportasi', 'tema', 'metadata', 'fotoUtama', 'telResepsionis'):
         def satu(k=k):
