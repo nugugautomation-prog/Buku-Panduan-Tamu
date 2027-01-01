@@ -7,7 +7,7 @@ const d = (id, en) => ({ id, en, otomatis: true, sumber: id });
 const kosong = () => d('', '');
 /* Hal yang hampir selalu sama sudah diisi dua bahasa. Semuanya boleh diubah atau dihapus. */
 const awal = nama => ({
-  nama, waResepsionis: '', telResepsionis: '', bahasaUtama: 'en', warna: '', warnaManual: false, fotoAsli: false, sampul: '',
+  nama, waResepsionis: '', telResepsionis: '', ulasanGoogle: '', bahasaUtama: 'en', warna: '', warnaManual: false, fotoAsli: false, sampul: '',
   kamar: [], wifi: { nama: '', sandi: '' },
   penting: [{ j: d('Check-out', 'Check-out'), i: kosong() }, { j: d('Sarapan', 'Breakfast'), i: kosong() }, { j: d('Jam tenang', 'Quiet hours'), i: kosong() }, { j: d('WiFi', 'WiFi'), i: d('Lihat kartu di kamar Anda', 'See the card in your room') }],
   caraPakai: [], aturan: [],

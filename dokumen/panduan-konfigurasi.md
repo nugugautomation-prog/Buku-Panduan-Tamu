@@ -123,6 +123,7 @@ Alat tidak bisa mengenali foto asli. Jadi `contoh: false` adalah pernyataan Anda
 | --- | --- | --- | --- |
 | `whatsapp` | Pemesanan dari calon tamu | `website_only`, `complete` | Tombol pesan mati, dengan penjelasan |
 | `waResepsionis` | Pesan dari tamu di kamar | Tidak, bila `whatsapp` terisi | Kosong: memakai `whatsapp`. Salah tulis: tombol mati, tidak pindah diam-diam |
+| `ulasanGoogle` | Tombol ulasan di halaman depan dan Info | Tidak | Kosong: tombol tidak tampil. Bukan link Google: tidak bisa tayang |
 | `telResepsionis` | Tombol telepon di halaman Darurat | `guest_directory_only`, `complete` | Tombol tidak tampil |
 | `darurat` | Ambulans, polisi, pemadam, dan klinik | `guest_directory_only`, `complete` | Nomor kosong tidak tampil |
 | `telepon` | Tulisan di kaki halaman web | Tidak | Tidak tampil |

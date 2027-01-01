@@ -107,6 +107,7 @@ const VILLA = {
   transportasi: [
     { n: { en: "Transport", id: "Transportasi" }, i: { en: "How to book", id: "Cara memesan" }, harga: "" }
   ],
+  ulasanGoogle: "",             // link "Minta ulasan" dari profil Google Maps. Kosong = tombol ulasan tidak tampil
   minta: [
     { en: "Clean towels", id: "Handuk bersih" },
     { en: "Room cleaning", id: "Bersihkan kamar" },

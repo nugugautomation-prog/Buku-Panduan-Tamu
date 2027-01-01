@@ -1,5 +1,12 @@
 # Catatan versi
 
+## 0.18.0, 1 Januari 2027
+
+- Audit: villa yang tertarik, klien, atau beres punya tombol Buat Panduan Tamu. Nama, daftar kamar, dan nama WiFi langsung terisi. Nomor WA pemilik tidak disalin, karena nomor resepsionis bisa berbeda.
+- Nama yang sudah ada di Panduan Tamu ditawari sambungan, jadi tidak dibuat dua kali. Menghapus audit tidak menghapus panduan, dan sebaliknya.
+- Halaman tamu: tombol Beri ulasan di Google di halaman depan dan halaman Info. Tampil bila Link ulasan Google di Data dasar diisi. Penginapan yang sudah online perlu ditekan Online-kan lagi.
+- Hanya link milik Google yang diterima untuk tombol ulasan.
+
 ## 0.17.0, 1 Januari 2027
 
 - Menu Audit bergabung dengan aplikasi Panduan Tamu di alamat `/audit`, dengan kata sandi yang sama. Datanya di `panduan-tamu-data/_audit`, terpisah dari isian tamu, jadi tidak ikut tayang.

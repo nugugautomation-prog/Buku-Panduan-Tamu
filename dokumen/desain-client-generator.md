@@ -78,7 +78,7 @@ Logo dan favicon ikut di ketiga paket. Foto yang tidak disebut di data tidak dis
 | --- | --- | --- | --- |
 | `nama`, `paket`, `bahasaUtama`, `tema`, `fasilitas` | Ya | Ya | Ya |
 | `slogan`, `ringkas`, `profil`, `kamar`, `galeri`, `jarak`, `tanya`, `ota`, `fotoUtama`, `maps`, `telepon`, `whatsapp` | Ya | **Tidak** | Ya |
-| `penting`, `caraPakai`, `aturan`, `menuInfo`, `menu`, `wisata`, `transportasi`, `minta`, `darurat`, `waResepsionis`, `telResepsionis` | **Tidak** | Ya | Ya |
+| `penting`, `caraPakai`, `aturan`, `menuInfo`, `menu`, `wisata`, `transportasi`, `minta`, `darurat`, `waResepsionis`, `telResepsionis`, `ulasanGoogle` | **Tidak** | Ya | Ya |
 
 - Daftar ini disimpan di satu berkas, dipakai generator dan pemeriksa. Tes memastikan setiap bagian di template ada di daftar.
 - Bagian yang tidak dikenal dilaporkan, bukan diam-diam dibuang.

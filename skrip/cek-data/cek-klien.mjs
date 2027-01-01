@@ -25,6 +25,8 @@ export const nomorTel=s=>{const a=String(s??'').trim(),d=a.replace(/\D/g,'');if(
 const PLACEHOLDER = ['Nama Penginapan', 'Your slogan here', 'Slogan penginapan di sini', 'One sentence about the place.', 'Satu kalimat tentang penginapan.', 'Room name', 'Nama kamar', 'Bed type, view, bathroom.', 'Jenis kasur, pemandangan, kamar mandi.', 'Facility', 'Fasilitas', 'Place', 'Nama tempat', 'Question', 'Pertanyaan', 'Answer', 'Jawaban', 'Time and place', 'Jam dan tempat', 'How to use it', 'Cara memakainya', 'House rule', 'Aturan penginapan', 'Dish', 'Nama makanan', 'Contents and allergens', 'Isi dan bahan pemicu alergi', 'What to see', 'Apa yang menarik', 'Advice', 'Saran', 'Transport', 'Transportasi', 'How to book', 'Cara memesan'];
 const obj = x => x && typeof x === 'object' && !Array.isArray(x), ada = x => typeof x === 'string' ? x.trim() !== '' : x != null;
 
+/* Sama dengan template/index.html */
+export const linkUlasan=s=>/^https:\/\/(g\.page|maps\.app\.goo\.gl|goo\.gl|([a-z0-9-]+\.)*google\.(com|co\.id))\/[^\s"'<>]+$/i.test(String(s??'').trim())?String(s).trim():'';
 export const alamatSah = s => { let u; try { u = new URL(String(s).trim()); } catch { return null; } return u.protocol === 'https:' && !u.search && !u.hash && !u.username && !u.port && /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]+$/i.test(u.hostname) && !/[<>"'\s]/.test(String(s).trim()) ? (u.origin + u.pathname).replace(/\/+$/, '') : null; };
 export const amankan = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), hapusKode = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 /* Ukuran dan keutuhan gambar dibaca dari isinya, bukan dari nama berkasnya */
@@ -102,6 +104,7 @@ function periksa() {
     d.forEach((x, i) => { const di = `darurat nomor ${i + 1}`, j = `${x.j?.id || ''} ${x.j?.en || ''} ${typeof x.j === 'string' ? x.j : ''}`; dwi(di, x.j); const n = nomorTel(x.n), kl = /klinik|clinic|rumah sakit|hospital|puskesmas|dokter|doctor/i.test(j); if (n) { sah++; if (kl) klinik = true; } else if (n === '') { if (!kl) WARNING(di, `Nomor ${j.trim()} kosong, jadi tidak tampil`); } else WARNING(di, `"${x.n}" tidak bisa ditelepon langsung. Yang tampil hanya tulisannya`, 'Tulis angkanya saja'); });
     if (!sah) ERROR('darurat', 'Tidak ada satu pun nomor darurat yang bisa dihubungi'); if (!klinik) WARNING('darurat', 'Nomor klinik atau rumah sakit terdekat belum ada', 'Tanyakan ke pemilik. Jangan mengira-ngira nomornya'); if (sah) INFO('darurat', 'Nomor darurat harus dicoba dari lokasi penginapan, karena layanannya bisa berbeda di tiap daerah');
   }
+  if (tamu && ada(V.ulasanGoogle) && !linkUlasan(V.ulasanGoogle)) ERROR('ulasanGoogle', 'Bukan link Google yang diawali https://', 'Di profil Google Maps, pilih Minta ulasan, lalu salin linknya');
   if (ada(V.telepon) && nomorTel(V.telepon) === null) WARNING('telepon', `"${V.telepon}" tidak terlihat seperti nomor telepon`);
   /* Web */
   if (web) {

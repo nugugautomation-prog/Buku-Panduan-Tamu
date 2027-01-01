@@ -42,6 +42,7 @@
     "sampul": { "untuk": ["tamu"], "bentuk": { "foto": "foto", "contoh": "ya" } },
     "waResepsionis": { "untuk": ["tamu"], "bentuk": "teks" },
     "telResepsionis": { "untuk": ["tamu"], "bentuk": "teks" },
+    "ulasanGoogle": { "untuk": ["tamu"], "bentuk": "teks" },
     "penting": { "untuk": ["tamu"], "bentuk": { "daftar": { "j": "dwi", "i": "dwi" } } },
     "caraPakai": { "untuk": ["tamu"], "bentuk": { "daftar": { "q": "dwi", "a": "dwi", "foto": "foto", "contoh": "ya" } } },
     "aturan": { "untuk": ["tamu"], "bentuk": { "daftar": "dwi" } },

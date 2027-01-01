@@ -63,6 +63,7 @@ const BAGIAN = [
     ['nama', 'Nama penginapan', 'teks'],
     ['waResepsionis', 'Nomor WhatsApp resepsionis', 'telepon', 'Semua pesan tamu masuk ke nomor ini. Contoh: 0812 0000 0000'],
     ['telResepsionis', 'Telepon resepsionis untuk keadaan darurat', 'telepon', 'Pilih nomor yang diangkat 24 jam'],
+    ['ulasanGoogle', 'Link ulasan Google (boleh kosong)', 'url', 'Dari pemilik: buka profilnya di Google Maps, pilih Minta ulasan, lalu salin linknya. Kalau diisi, tamu melihat tombol ulasan'],
     ['bahasaUtama', 'Bahasa awal untuk tamu asing', { en: 'Inggris', id: 'Indonesia' }, 'Tamu tetap bisa mengganti bahasa sendiri'],
     ['warna', 'Warna utama', 'warna'],
     ['fotoAsli', 'Semua foto yang saya pasang asli milik penginapan ini dan sudah diizinkan pemiliknya', 'centang'],
@@ -181,7 +182,7 @@ function kolom(jalur, label, jenis, bantuan) {
     const e = buat('select', {}, ...Object.entries(jenis).map(([v, t]) => buat('option', { value: v }, t))); e.dataset.k = jalur; e.value = ambil(jalur); e.onchange = () => taruh(jalur, e.value); return buat('label', {}, ...kepala(), e);
   }
   if (typeof jenis === 'object') return daftar(jalur, jenis);
-  return buat('label', {}, ...kepala(), masukan(jalur, jenis === 'angka' ? 'angka' : jenis === 'telepon' ? 'tel' : 'text'));
+  return buat('label', {}, ...kepala(), masukan(jalur, jenis === 'angka' ? 'angka' : jenis === 'telepon' ? 'tel' : jenis === 'url' ? 'url' : 'text'));
 }
 
 /* Baris yang berisi beberapa kotak jadi kartu tertutup. Yang sedang dibuka diingat walau daftarnya digambar ulang. */

@@ -14,6 +14,7 @@ export function susunVilla(v) {
     /* Satu kamar (atau belum didaftar): tamu tidak perlu ditanya nomornya. */
     ...(v.kamar.filter(isi).length < 2 ? { satuKamar: true } : {}), nama: v.nama.trim(), bahasaUtama: v.bahasaUtama,
     waResepsionis: v.waResepsionis, telResepsionis: v.telResepsionis,
+    ...(isi(v.ulasanGoogle) ? { ulasanGoogle: v.ulasanGoogle.trim() } : {}),
     tema: { warna: { utama: v.warna || '' } },
     sampul: isi(v.sampul) ? foto(v.sampul) : undefined,
     penting: v.penting.filter(x => ada(x.j) && ada(x.i)).map(x => ({ j: dua(x.j), i: dua(x.i) })),
@@ -26,7 +27,7 @@ export function susunVilla(v) {
   };
 }
 /* Nama bagian di pesan pemeriksa diganti dengan nama yang dilihat di halaman isian. */
-const SEBUT = [[/^waResepsionis/, 'Nomor WhatsApp resepsionis'], [/^telResepsionis/, 'Telepon resepsionis'], [/^darurat/, 'Nomor darurat'], [/^caraPakai/, 'Cara pakai'], [/^wisata/, 'Tempat wisata'], [/^transportasi/, 'Transportasi'], [/^penting/, 'Info menginap'], [/^aturan/, 'Aturan'], [/^minta/, 'Permintaan tamu'], [/^menu/, 'Menu'], [/^sampul/, 'Foto depan'], [/^nama/, 'Nama penginapan']];
+const SEBUT = [[/^ulasanGoogle/, 'Link ulasan Google'], [/^waResepsionis/, 'Nomor WhatsApp resepsionis'], [/^telResepsionis/, 'Telepon resepsionis'], [/^darurat/, 'Nomor darurat'], [/^caraPakai/, 'Cara pakai'], [/^wisata/, 'Tempat wisata'], [/^transportasi/, 'Transportasi'], [/^penting/, 'Info menginap'], [/^aturan/, 'Aturan'], [/^minta/, 'Permintaan tamu'], [/^menu/, 'Menu'], [/^sampul/, 'Foto depan'], [/^nama/, 'Nama penginapan']];
 const sebut = k => { for (const [p, n] of SEBUT) if (p.test(k)) return k.replace(p, n); return k; };
 function pesanDari(keluaran) {
   /* Hanya bagian ERROR. WARNING dan INFO bukan penghalang, dan isinya istilah teknis. */

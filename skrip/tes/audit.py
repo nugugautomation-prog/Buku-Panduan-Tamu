@@ -90,5 +90,38 @@ with sync_playwright() as p:
     def halaman(): hp.goto(A + '/'); hp.wait_for_selector('#menu'); a = hp.inner_text('#menu'); hp.screenshot(path=str(tmp / 'daftar.png')); hp.click('#menu a >> nth=1'); hp.wait_for_selector('.ks'); return 'Audit' in a and hp.is_visible('.ks') and hp.evaluate('document.documentElement.scrollWidth') <= 390
     cek('menu: pindah Panduan Tamu dan Audit', halaman)
     if len(sys.argv) > 1: [shutil.copy(tmp / 'daftar.png', sys.argv[1]), hp.screenshot(path=sys.argv[1] + '-audit.png')]
+    print('--- Buat Panduan Tamu dan tombol ulasan')
+    def status(g, s): g.goto(A + '/audit#audit'); g.wait_for_timeout(200); buka(g, 'Villa Senja'); g.goto(A + '/audit#cek'); g.wait_for_selector('#e-status', state='attached'); g.eval_on_selector('#e-status', "(e,s)=>{e.closest('details')&&(e.closest('details').open=true);e.value=s;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}", s); g.wait_for_timeout(500)
+    daftar = lambda: {x['nama']: x['slug'] for x in Klien().masuk().j('GET', '/api/penginapan')[1]}
+    cek('belum tertarik: tombol panduan belum muncul', lambda: (status(hp, 'kirim'), hp.locator('#pdt').count() == 0)[-1])
+    cek('tertarik: tombol muncul', lambda: (status(hp, 'tertarik'), hp.wait_for_selector('[data-pd=buat]'))[-1] is not None)
+    def buat(): hp.click('[data-pd=buat]'); batal = 'Villa Senja' not in daftar(); hp.click('#dy'); hp.wait_for_selector('#pdt a'); beres(hp); d = daftar(); i = Klien().masuk().j('GET', '/api/villa-senja')[1]; return batal and d.get('Villa Senja') == 'villa-senja' and i['waResepsionis'] == '' and hp.get_attribute('#pdt a', 'href') == '/#villa-senja' and berkas(di_server()['Villa Senja'])['isi']['pt'] == 'villa-senja'
+    cek('dibuat setelah disetujui, nama terisi, nomor WA tidak disalin', buat)
+    cek('dimuat ulang: tetap tersambung, tidak ada tombol buat kedua', lambda: (hp.reload(), hp.wait_for_selector('#pdt a'), hp.locator('[data-pd=buat]').count() == 0)[-1])
+    if len(sys.argv) > 1: hp.locator('#pdt').scroll_into_view_if_needed(); hp.screenshot(path=sys.argv[1] + '-buat.png')
+    def sambung(): Klien().masuk()('POST', '/api/penginapan', {'nama': 'Villa Pagi'}); tambah(hp, 'villa pagi'); hp.evaluate("location.hash='cek'"); hp.wait_for_timeout(300); hp.eval_on_selector('#e-status', "e=>{e.value='klien';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}"); hp.wait_for_selector('[data-pd^=sambung]'); n = len(daftar()); hp.click('[data-pd^=sambung]'); hp.wait_for_selector('#pdt a'); return len(daftar()) == n
+    cek('nama yang sudah ada: ditawari sambung, bukan dibuat dobel', sambung)
+    def isian(): hp.click('#pdt a'); hp.wait_for_selector('#b-dasar', state='attached'); hp.goto('about:blank'); hp.goto(A + '/#villa-senja/isi/dasar'); hp.reload(); hp.wait_for_selector('[data-k=ulasanGoogle]'); hp.fill('[data-k=ulasanGoogle]', 'https://g.page/r/Cabc123/review'); hp.click('#simpan'); hp.wait_for_timeout(900); return Klien().masuk().j('GET', '/api/villa-senja')[1]['ulasanGoogle'] == 'https://g.page/r/Cabc123/review'
+    cek('link ulasan diisi dari HP dan tersimpan', isian)
+    def tamu(link, lama=False):
+        q = Klien().masuk(); i = q.j('GET', '/api/villa-senja')[1]; i.update(waResepsionis='081298760001', telResepsionis='081298760002', ulasanGoogle=link)
+        if lama: del i['ulasanGoogle']
+        assert q('PUT', '/api/villa-senja', i)[0] < 300; r = q.j('POST', '/api/villa-senja/contoh', {})[1]
+        if not r['berhasil']: return r['pesan']
+        h = {}
+        for L in ('id-ID', 'en-US'):
+            c = b.new_context(viewport={'width': 375, 'height': 800}, locale=L, storage_state=hp.context.storage_state()); g = c.new_page(); g.on('pageerror', lambda e: er.append(str(e)))
+            for s in ('guest', 'info'): g.goto(A + '/contoh/villa-senja/#' + s); g.wait_for_timeout(500); e = g.locator('.uls:visible'); h[L[:2], s] = (e.count() and (e.locator('a').inner_text(), e.locator('a').get_attribute('href')), g.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+            if len(sys.argv) > 1 and link and L == 'id-ID': g.goto(A + '/contoh/villa-senja/#guest'); g.wait_for_timeout(400); g.screenshot(path=sys.argv[1] + '-tamu.png', full_page=True)
+            c.close()
+        return h
+    L1 = 'https://g.page/r/Cabc123/review'; h1 = tamu(L1)
+    cek('tamu: tombol ulasan di halaman depan dan info, dua bahasa', lambda: h1['id', 'guest'] == (('Beri ulasan di Google', L1), True) and h1['en', 'guest'] == (('Review us on Google', L1), True) and h1['id', 'info'][0] and h1['en', 'info'][0] or print(h1))
+    for nm, x in (('kosong', {'link': ''}), ('isian lama tanpa kolom', {'link': '', 'lama': True})): cek(f'tamu: link {nm}, tombol tidak tampil', lambda x=x: (lambda h: isinstance(h, dict) and not any(y[0] for y in h.values()) or print(h))(tamu(**x)))
+    for x in ('https://g.page.jahat.example/r/x', 'javascript:alert(1)', 'http://g.page/r/x', 'https://jahat.example/google.com/'): cek(f'link bukan Google ditolak: {x[:34]}', lambda x=x: (lambda h: isinstance(h, list) and 'Link ulasan Google' in h[0] or print(h))(tamu(x)))
+    def pisah(): q = Klien().masuk(); a = q.j('POST', '/api/villa-senja/hapus', {'setuju': 'Villa Senja'})[1]['berhasil']; status(hp, 'tertarik'); hp.wait_for_selector('#pdt:has-text("sudah dihapus")'); return a and 'Villa Senja' in di_server()
+    cek('panduan dihapus: audit tetap ada dan menyebutnya', pisah)
+    def putus(): matikan(); hp.reload(); hp.wait_for_selector('#pdt:has-text("home server menyala")'); return hp.locator('[data-pd=buat]').count() == 0
+    cek('server mati: tombol buat diganti keterangan', putus)
     cek('tidak ada galat di halaman', lambda: not er or print(er[:3]))
 print(f'\n{sum(hasil)} lulus, {len(hasil) - sum(hasil)} gagal'); sys.exit(not all(hasil))

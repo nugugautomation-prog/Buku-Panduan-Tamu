@@ -304,6 +304,7 @@ function periksaV(id,v){const s=[];if(!/^v[a-z0-9]{6,30}$/.test(id))s.push('kode
  if(v.dibuat!=null&&(typeof v.dibuat!=='string'||isNaN(Date.parse(v.dibuat))))s.push(`waktu dibuat (dibuat) "${v.dibuat}" bukan waktu yang benar`);
  for(const k of['u','d','p','b','k'])if(v[k]!=null&&(typeof v[k]!=='object'||Array.isArray(v[k])))s.push(`bagian "${k}" rusak`);
  if(v.jalur!=null&&!['audit','cek'].includes(v.jalur))s.push('cara memeriksa (jalur) tidak dikenal');
+ if(v.pt!=null&&!/^[a-z0-9][a-z0-9-]{0,45}$/.test(v.pt))s.push('sambungan Panduan Tamu (pt) tidak dikenal');
  for(const k of['jam','henti','bagi','lokasi','wa','web','unggul','catatan','puji','pesan','biaya','dp','lama','rawat','kamar','ssid','dalam'])if(v[k]!=null&&typeof v[k]!=='string')s.push(`"${k}" harus berupa tulisan`);
  if(v.ins!=null){if(!Array.isArray(v.ins))s.push('catatan instalasi (ins) rusak');else v.ins.forEach((x,i)=>{const e=salahIns(x);if(e)s.push(`catatan instalasi nomor ${i+1}: ${e}`)})}
  if(v.a!=null){const a=v.a,ob=x=>x&&typeof x==='object'&&!Array.isArray(x);if(!ob(a))s.push('data audit (a) rusak');else{
@@ -347,7 +348,7 @@ function segarkan(ikut){if(!ikut?.length)return;daftar();audL();const e=document
 let tk;const kabar=t=>{$('kbr').textContent=W(t);$('kbr').hidden=false;clearTimeout(tk);tk=setTimeout(()=>$('kbr').hidden=true,8000)};
 addEventListener('storage',e=>{if(db||!siap)return;if(e.key===KUNCI||e.key===null)segarkan(simpanLokal());
  else if(e.key?.startsWith(KB)&&e.newValue===null)for(const id in bentrok)if(bentrok[id].waris&&bentrok[id].kunci===e.key){const S=bacaLokal(),t=id==='_saya'?{nama:S.saya}:S.v[id];delete bentrok[id];if(id==='_saya')saya=t.nama;else if(t)V[id]=t;else delete V[id];dasar[id]=J(t);revKu[id]=S.r[id]||0;tampilB();rute()}});
-const NB={nama:'nama',lokasi:'lokasi',wa:'nomor WA',web:'alamat web',unggul:'keunggulan',status:'status',catatan:'catatan',puji:'pujian',u:'jawaban cek singkat',d:'jawaban cek lengkap',kirim1:'tanggal kirim',kirim2:'tanggal susulan',pesan:'pesan terkirim',p:'pekerjaan',b:'bahan',k:'langkah kerja',biaya:'biaya',dp:'uang muka',lama:'lama pengerjaan',rawat:'rawat bulanan',kamar:'daftar kamar',ssid:'nama WiFi',setuju:'tanggal setuju',dalam:'bagian susulan',ins:'catatan instalasi',a:'audit Booking.com',jalur:'cara memeriksa',jam:'jam balas',henti:'pemberitahuan berhenti',bagi:'persentase'};
+const NB={nama:'nama',lokasi:'lokasi',wa:'nomor WA',web:'alamat web',unggul:'keunggulan',status:'status',catatan:'catatan',puji:'pujian',u:'jawaban cek singkat',d:'jawaban cek lengkap',kirim1:'tanggal kirim',kirim2:'tanggal susulan',pesan:'pesan terkirim',p:'pekerjaan',b:'bahan',k:'langkah kerja',biaya:'biaya',dp:'uang muka',lama:'lama pengerjaan',rawat:'rawat bulanan',kamar:'daftar kamar',ssid:'nama WiFi',setuju:'tanggal setuju',dalam:'bagian susulan',ins:'catatan instalasi',a:'audit Booking.com',jalur:'cara memeriksa',pt:'sambungan Panduan Tamu',jam:'jam balas',henti:'pemberitahuan berhenti',bagi:'persentase'};
 function tampilB(){const id=Object.keys(bentrok)[0],B=$('btr');B.hidden=!id;if(!id)return;const b=bentrok[id],m=id==='_saya'?{nama:saya}:V[id],l=b.lain,n=Object.keys(bentrok).length,nm=id==='_saya'?'Nama Anda':m?.nama||l?.nama;
  const beda=m&&l?[...new Set([...Object.keys(m),...Object.keys(l)])].filter(k=>J(m[k])!==J(l[k])).map(k=>NB[k]||k).join(', '):'';
  $('btj').textContent=W(`${nm} berubah di dua tab`)+(n>1?` (1 dari ${n})`:'');$('btp').textContent=W(!m?'Di tab ini dihapus, tetapi di tab lain diubah. Belum ada yang hilang.':!l?'Di tab lain dihapus, tetapi di tab ini diubah. Belum ada yang hilang.':`Yang berbeda: ${beda}. Belum ada yang hilang. Pilih mana yang disimpan.`);
@@ -393,6 +394,21 @@ async function sPutar(){
 if(SRV){document.querySelectorAll('.ks').forEach(e=>e.hidden=false);$('srvb').onclick=()=>sKer==='masuk'?($('mdp').textContent='',$('mdl').showModal(),$('mds').focus()):sinkron();$('mdb').onclick=()=>$('mdl').close();
  $('mdf').onsubmit=async e=>{e.preventDefault();let r;try{r=await fetch('/masuk',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sandi:$('mds').value}),signal:AbortSignal.timeout(12000)})}catch{}if(r?.ok){$('mds').value='';$('mdl').close();return sinkron()}$('mdp').textContent=!r?'Home server belum terhubung.':r.status===429?'Terlalu banyak percobaan. Tunggu satu menit, lalu coba lagi.':'Kata sandi salah. Coba lagi.'};
  addEventListener('online',sinkron);addEventListener('visibilitychange',()=>{if(!document.hidden)sinkron()});setInterval(()=>{if(!document.hidden)sinkron()},30000);navigator.serviceWorker?.register('/sw.js').catch(()=>{})}
+/* ---------- SAMBUNGAN KE PANDUAN TAMU ----------
+   Hanya menyimpan nama foldernya (pt). Menghapus yang satu tidak menghapus yang lain. */
+const KDT={online:'Sudah online',jeda:'Sedang dijeda',mati:'Dimatikan',rusak:'Datanya rusak',belum:'Belum online'};
+const pdtH=()=>`<section class="w" style="padding-bottom:0"><div class="in"><h2>Panduan Tamu</h2><div id="pdt" aria-live="polite"><p class="s">Memeriksa home server…</p></div></div></section>`;
+const pdtT=(t,b='')=>{const e=$('pdt');if(e)e.innerHTML=`<p>${t}</p>${b?`<div class="r">${b}</div>`:''}`},pdtB=(a,t)=>`<button class="b" type="button" data-pd="${a}">${t}</button>`;
+const pdtG=e=>pdtT(e.message==='masuk'?'Masuk dulu ke home server, lalu coba lagi.':'Perlu home server menyala. Coba lagi setelah tersambung.',pdtB('ulang','Coba lagi'));
+async function pdtR(id){let d;try{d=await sPanggil('GET','/api/penginapan')}catch(e){return aktif===id?pdtG(e):0}const v=V[id];if(!v||aktif!==id||!$('pdt'))return;
+ const x=v.pt&&d.find(y=>y.slug===v.pt);if(x)return pdtT(`<b>${E(x.nama)}</b>. ${KDT[x.keadaan]||''}, ${x.terisi} dari ${x.total} bagian terisi.`,`<a class="b" href="/#${x.slug}">Buka Panduan Tamu</a>`);
+ const s=d.find(y=>sama(y.nama)===sama(v.nama));if(s)return pdtT(`Sudah ada panduan bernama <b>${E(s.nama)}</b>. Sambungkan ke villa ini?`,pdtB('sambung:'+s.slug,'Sambungkan'));
+ pdtT(v.pt?'Panduan yang dulu tersambung sudah dihapus.':'Belum dibuat. Nama penginapan dan daftar kamar langsung terisi.',pdtB('buat','Buat Panduan Tamu'))}
+async function pdtBuat(id){const v=V[id],n=v.nama.trim();pdtT('Membuat…');try{const{slug:s}=await sPanggil('POST','/api/penginapan',{nama:n});V[id].pt=s;simpan(id);
+  const k=(v.kamar||'').split(',').map(x=>x.trim()).filter(Boolean);if(k.length||v.ssid){const i=await sPanggil('GET','/api/'+s);if(k.length)i.kamar=k;if(v.ssid)i.wifi.nama=v.ssid;await sPanggil('PUT','/api/'+s,i)}}catch(e){if(aktif===id)pdtG(e);return}
+ if(aktif===id)pdtR(id)}
+$('v-cek').addEventListener('click',e=>{const a=e.target.dataset?.pd,id=aktif;if(!a||!V[id])return;if(a==='ulang'){pdtT('Memeriksa home server…');return sinkron().then(()=>pdtR(id))}if(a.startsWith('sambung:')){V[id].pt=a.slice(8);simpan(id);return pdtR(id)}
+ tanya('Buat Panduan Tamu?',`Dibuat dengan nama ${V[id].nama}. Nomor WA resepsionis Anda isi di sana. Tamu belum bisa membukanya sampai Anda tekan Online-kan.`,'Buat',()=>pdtBuat(id))});
 const antre={};
 function kirimDb(jalur,isi){antre[jalur]=(antre[jalur]||Promise.resolve()).then(()=>isi===null?db.doc(jalur).delete():db.doc(jalur).set(isi)).then(()=>kataS(MODE()),()=>kataS('Perubahan terakhir belum tersimpan. Periksa internet, lalu ubah sekali lagi.'));return antre[jalur]}
 function simpan(id){if(!db)return segarkan(simpanLokal());kotor.add(id);kataS('Menyimpan…');clearTimeout(tunda[id]);tunda[id]=setTimeout(()=>siram(id),500)}
@@ -509,7 +525,7 @@ function cek(){
  if(v.status==='klien'||v.status==='beres'||v.ins?.length)h+=kotakIns(v);
  const jl=jalur(v);if(jl==='audit'){if(['cek','latihan'].includes(v.status))h='';else{if(v.status==='tertarik')h=tanyaA(v,cl)+kotak('Laporan untuk pemilik','Untuk dicetak atau dijadikan PDF, tekan Buka audit.','').replace('Salin pesan','Salin laporan').replace('ps pesan','ps lp')+`<section class="w"><div class="in" id="rkm">${kotakR(v)}</div></section>`;else if(v.status==='kirim'&&waktunya(v))h=kotak('Pesan susulan','Satu temuan yang belum disebut. Kirim sekali saja.','');
   if(['klien','beres'].includes(v.status))h=h.replace('<section class="w" id="ins">',()=>sesudahA(v)+'<section class="w" id="ins">');h=`<section class="w" style="padding-bottom:0"><div class="in"><h2>Hasil audit</h2><p class="s">${majuA(v)} dari ${AI.length} dicek, ${temuanA(v).length} temuan.</p><div class="r"><button class="b g" type="button" id="kea">Buka audit</button></div></div></section>`+h}}else if(['cek','latihan'].includes(v.status)&&!jl)h='';
- $('isi').innerHTML=h;$('e-jalur').value=jl;
+ if(SRV&&['tertarik','klien','beres'].includes(v.status))h=v.status==='tertarik'?h+pdtH():pdtH()+h;$('isi').innerHTML=h;if($('pdt'))pdtR(aktif);$('e-jalur').value=jl;
  for(const k of['nama','lokasi','wa','web','unggul','catatan'])$('e-'+k).value=v[k]||'';$('e-status').innerHTML=Object.entries(ST).map(([k,t])=>`<option value="${k}">${t}</option>`).join('');$('e-status').value=v.status;
  pesan();
 }
