@@ -17,7 +17,7 @@ class H(SimpleHTTPRequestHandler):
 srv = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=str(R))); threading.Thread(target=srv.serve_forever, daemon=True).start()
 FILE = (R / 'alat-internal/index.html').as_uri(); HTTP = f'http://127.0.0.1:{srv.server_port}/alat-internal/index.html'
 TULI = "addEventListener('storage',e=>{if(window.tuli)e.stopImmediatePropagation()},true)"
-VA, VB = 'vaaaaaaa1', 'vbbbbbbb2'; v = lambda n, **k: {'nama': n, 'status': 'cek', 'dibuat': '2026-12-01T00:00:00.000Z', 'u': {}, 'd': {}, 'p': {}, 'b': {}, 'k': {}, **k}
+VA, VB = 'vaaaaaaa1', 'vbbbbbbb2'; v = lambda n, **k: {'nama': n, 'status': 'cek', 'dibuat': '2026-12-01T00:00:00.000Z', 'u': {}, 'd': {}, 'p': {}, 'b': {}, 'k': {}, 'jalur': 'cek', **k}
 AWAL = {'v': {VA: v('Vila Aster'), VB: v('Vila Bakung')}, 'saya': 'Penguji'}
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome'); er = []
@@ -106,7 +106,7 @@ with sync_playwright() as p:
         cek(f'Ditolak tanpa mengubah data: {n}', lambda x=x: (lambda g, u: u and 'tidak berubah' in g.inner_text('#hsl'))(*impor(x)))
     cek('Villa yang sudah ada tidak ditimpa cadangan, dan disebut', lambda: (lambda g, u: u and 'Vila Aster' in g.inner_text('#hsl') and 'tidak diubah' in g.inner_text('#hsl'))(*impor({'v': {VA: v('Vila Aster', catatan='lama')}})))
     def bolak():
-        g = dua(HTTP, n=1)[0]; g.click('summary:has-text("Cadangan")'); g.click('#cad'); tunggu(g); s = g.evaluate('navigator.clipboard.readText()'); k = impor(s, isi={'v': {}, 'saya': ''})[0]; return json.loads(s)['skema'] == 2 and toko(k)['v'] == AWAL['v']
+        g = dua(HTTP, n=1)[0]; g.click('summary:has-text("Cadangan")'); g.click('#cad'); tunggu(g); s = g.evaluate('navigator.clipboard.readText()'); k = impor(s, isi={'v': {}, 'saya': ''})[0]; return json.loads(s)['skema'] == 3 and toko(k)['v'] == AWAL['v']
     cek('Cadangan disalin lalu dikembalikan: isinya sama persis', bolak)
     def ganti():
         g, _ = impor({'v': {VA: v('Vila Aster', catatan='pulih')}}, {'v': {VA: v('Vila Aster', status='x')}, 'saya': ''}); return isi(g) == 'pulih' and not g.is_visible('#rsk') and g.evaluate(f"!!localStorage['audit-villa-rusak-{VA}']")

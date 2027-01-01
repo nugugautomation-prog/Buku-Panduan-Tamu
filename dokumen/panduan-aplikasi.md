@@ -7,7 +7,7 @@ Berjalan di home server (Ubuntu dengan Docker). Dibuka dari WiFi rumah atau Tail
 
 1. Di PC, dari folder proyek:
    ```
-   git archive -o ..\panduan-tamu.tar.gz HEAD aplikasi skrip template versi.json .dockerignore
+   git archive -o ..\panduan-tamu.tar.gz HEAD aplikasi alat-internal skrip template versi.json .dockerignore
    scp ..\panduan-tamu.tar.gz NAMA@ALAMAT-SERVER:
    ```
 2. Di server:
@@ -61,7 +61,19 @@ Isi **Kamar dan WiFi** di tab Isi, lalu di tab **Tayang** tekan **Online-kan**, 
 
 ## Memperbarui
 
-Ulangi langkah 1 dan 2 (tanpa `nano`). Data di `~/panduan-tamu-data` tidak disentuh.
+Dari PC: ulangi langkah 1 dan 2 (tanpa `nano`). Data di `~/panduan-tamu-data` tidak disentuh.
+
+Tanpa PC, langsung di server (misalnya lewat Termius): `bash ~/panduan-tamu/aplikasi/perbarui.sh`. Aplikasi lama disimpan di `~/panduan-tamu-lama`, dan dipakai lagi sendiri bila yang baru tidak mau jalan.
+
+## Menu Audit
+
+Alamatnya `/audit`. Datanya satu berkas per villa di `~/panduan-tamu-data/_audit`. Yang dihapus dipindahkan ke `_audit/_terhapus`.
+
+- Tiap perubahan ditulis di perangkat dulu, lalu dikirim ke server. Garis cokelat di atas muncul bila masih ada yang menunggu.
+- Saat server mati, Audit tetap bisa dibuka **bila alamatnya `https`** dan pernah dibuka sekali saat server hidup. Lewat `http://` biasa, halamannya tidak bisa dibuka saat server mati.
+- Setelah server mulai ulang, tekan **Masuk** supaya perubahan terkirim.
+- Data audit ikut tersimpan di browser perangkat yang dipakai, tanpa kata sandi. Jangan membukanya di perangkat milik orang lain.
+- Menghapus villa di Audit tidak menghapus Panduan Tamu, dan sebaliknya.
 
 ## Data
 

@@ -790,8 +790,8 @@ with sync_playwright() as p:
     cek('pwa: halaman sandi sudah bisa dipasang', lambda: (g.goto(pw_alamat), aktif() and g.locator('link[rel=manifest]').count() == 1 and g.locator('link[rel=apple-touch-icon]').count() == 1)[1])
     def masuk_():
         g.fill('#s', SANDI); g.click('form button'); g.wait_for_selector('#baru'); g.reload(); g.wait_for_selector('#baru')
-        return aktif() and g.locator('link[rel=manifest]').count() == 1 and g.evaluate('caches.keys().then(async k => (await Promise.all(k.map(async n => (await (await caches.open(n)).keys()).map(r => new URL(r.url).pathname)))).flat())') == ['/putus.html']
-    cek('pwa: hanya halaman putus yang disimpan di HP', masuk_)
+        return aktif() and g.locator('link[rel=manifest]').count() == 1 and g.evaluate('caches.keys().then(async k => (await Promise.all(k.map(async n => (await (await caches.open(n)).keys()).map(r => new URL(r.url).pathname)))).flat())') == ['/putus.html', '/audit', '/qrcode.js']
+    cek('pwa: hanya halaman putus dan alat audit kosong yang disimpan di HP', masuk_)
     cek('pwa: sesi habis menampilkan sandi, bukan halaman putus', lambda: (x.clear_cookies(), g.reload(), g.wait_for_selector('#s'), 'tidak bisa dihubungi' not in g.content())[-1])
     def putus_():
         jalan[[i for i, q in enumerate(jalan) if str(pw_data) == q.args_env][0]].kill(); g.wait_for_timeout(500); g.reload(); g.wait_for_selector('h1:has-text("Server tidak bisa dihubungi")')

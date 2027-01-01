@@ -1,0 +1,94 @@
+"""Tes menu Audit: simpan di home server, server mati, dua perangkat, dan bentrok.
+Jalankan dari folder proyek:  python skrip/tes/audit.py
+Perlu: Node.js, Python, playwright, Google Chrome."""
+import atexit, http.cookiejar, io, json, os, shutil, socket, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request, zipfile
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+R = Path(__file__).resolve().parents[2]; hasil = []; SANDI = 'sandi-uji-panjang'
+def cek(nama, fn):
+    try: ok, ket = bool(fn()), ''
+    except Exception as e: ok, ket = False, f'{type(e).__name__} {(str(e).splitlines() or [""])[0][:140]}'
+    hasil.append(ok); print(f"{'LULUS' if ok else 'GAGAL':9}{nama} {ket}", flush=True)
+with socket.socket() as s: s.bind(('127.0.0.1', 0)); PORT = s.getsockname()[1]
+A = f'http://127.0.0.1:{PORT}'; tmp = Path(tempfile.mkdtemp()); data = tmp / 'data'; data.mkdir(); jalan = []
+def hidup():
+    p = subprocess.Popen(['node', str(R / 'aplikasi/server.mjs')], env={**os.environ, 'SANDI': SANDI, 'DATA': str(data), 'PORT': str(PORT), 'CF_AKUN': '', 'CF_TOKEN': ''}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8')
+    jalan.append(p); assert 'http://' in p.stdout.readline(); threading.Thread(target=lambda: [None for _ in p.stdout], daemon=True).start()
+def matikan(): jalan[-1].kill(); jalan[-1].wait()
+atexit.register(lambda: ([p.kill() for p in jalan], shutil.rmtree(tmp, ignore_errors=True)))
+class Klien:
+    def __init__(s): s.o = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    def __call__(s, cara, jalur, isi=None, kepala=None):
+        h = {**({'content-type': 'application/json'} if isi is not None else {}), **(kepala or {})}
+        try:
+            with s.o.open(urllib.request.Request(A + jalur, data=None if isi is None else json.dumps(isi).encode(), method=cara, headers=h), timeout=20) as r: return r.status, r.read()
+        except urllib.error.HTTPError as e: return e.code, e.read()
+    def j(s, *a, **k): c, b = s(*a, **k); return c, json.loads(b)
+    def masuk(s): assert s('POST', '/masuk', {'sandi': SANDI})[0] == 204; return s
+v = lambda n, **k: {'nama': n, 'status': 'cek', 'dibuat': '2026-12-31T00:00:00.000Z', 'u': {}, 'd': {}, 'jalur': 'audit', **k}
+berkas = lambda id: json.loads((data / '_audit' / f'{id}.json').read_text(encoding='utf-8'))
+hidup(); luar = Klien(); k = Klien().masuk(); ID = 'vaaaaaaa1'
+print('--- Server')
+cek('tanpa masuk, data audit ditolak', lambda: luar('GET', '/api-audit')[0] == 401 and luar('PUT', f'/api-audit/{ID}', {'dasar': 0, 'isi': v('X')})[0] == 401)
+cek('tanpa masuk, alatnya terbuka tetapi kosong', lambda: (lambda c, b: c == 200 and b'<html lang="id" data-server>' in b)(*luar('GET', '/audit')))
+cek('villa disimpan dan dibaca', lambda: k.j('PUT', f'/api-audit/{ID}', {'dasar': 0, 'isi': v('Villa Aster')}) == (200, {'rev': 1}) and k.j('GET', '/api-audit')[1][ID] == {'rev': 1, 'isi': v('Villa Aster')})
+cek('versi usang tidak menimpa', lambda: (lambda c, x: c == 409 and x['isi']['nama'] == 'Villa Aster')(*k.j('PUT', f'/api-audit/{ID}', {'dasar': 0, 'isi': v('Lama')})) and berkas(ID)['isi']['nama'] == 'Villa Aster')
+cek('kiriman aneh ditolak', lambda: [k('PUT', *x)[0] for x in (('/api-audit/..%2Fx', {'dasar': 0, 'isi': v('X')}), ('/api-audit/abc', {'dasar': 0, 'isi': v('X')}), (f'/api-audit/{ID}', {'dasar': 1, 'isi': [1]}), (f'/api-audit/{ID}', {'dasar': 1, 'isi': {'nama': ' '}}), (f'/api-audit/{ID}', {'isi': v('X')}), ('/api-audit/_saya', {'dasar': 0, 'isi': None}))] == [400, 404, 400, 400, 400, 400])
+cek('kiriman dari situs lain ditolak', lambda: k('PUT', f'/api-audit/{ID}', {'dasar': 1, 'isi': v('X')}, {'origin': 'https://jahat.example'})[0] == 403)
+cek('dihapus: tanda disimpan, isi terakhir masih bisa diambil', lambda: k.j('PUT', f'/api-audit/{ID}', {'dasar': 1, 'isi': None})[1] == {'rev': 2} and berkas(ID)['isi'] is None and json.loads(next((data / '_audit/_terhapus').glob('*.json')).read_text(encoding='utf-8'))['isi']['nama'] == 'Villa Aster')
+def rusak():
+    f = data / '_audit/vrusak0001.json'; f.write_text('{rusak', encoding='utf-8'); a = k.j('GET', '/api-audit')[1]['vrusak0001'] == {'rusak': True} and k('PUT', '/api-audit/vrusak0001', {'dasar': 0, 'isi': v('X')})[0] == 422 and f.read_text(encoding='utf-8') == '{rusak'; f.unlink(); return a
+cek('berkas rusak disebut dan tidak ditimpa', rusak)
+def terpisah():
+    assert k('POST', '/api/penginapan', {'nama': 'Audit'})[0] == 201; k('PUT', '/api-audit/vrahasia01', {'dasar': 0, 'isi': v('Villa Rahasia', wa='081299998888')}); d = k.j('GET', '/api/penginapan')[1]; c = k.j('POST', '/api/audit/contoh', {})[1]
+    web = b''.join(f.read_bytes() for f in (data / 'audit').rglob('*') if f.is_file()); return [x['slug'] for x in d] == ['audit'] and k.j('GET', '/api/audit')[1]['nama'] == 'Audit' and b'Rahasia' not in web and b'081299998888' not in web
+cek('data audit tidak masuk daftar penginapan maupun halaman tamu', terpisah)
+cek('data audit ikut cadangan', lambda: '_audit/vrahasia01.json' in zipfile.ZipFile(io.BytesIO(k('GET', '/cadangan.zip')[1])).namelist())
+shutil.rmtree(data / '_audit')
+with sync_playwright() as p:
+    b = p.chromium.launch(channel='chrome'); er = []
+    def alat(masuk=True, **o):
+        c = b.new_context(viewport={'width': 390, 'height': 844}, **o); c.route('https://**', lambda r: r.abort()); g = c.new_page(); g.set_default_timeout(6000); g.on('pageerror', lambda e: er.append(str(e))); g.goto(A + '/audit'); g.wait_for_timeout(300)
+        if masuk: isi_sandi(g)
+        return g
+    def isi_sandi(g): g.wait_for_selector('#srv:not([hidden])'); g.wait_for_function("document.querySelector('#srvb').textContent==='Masuk'"); g.click('#srvb'); g.fill('#mds', SANDI); g.click('#mdf .b:not(.g)'); g.wait_for_selector('#srv', state='hidden')
+    def tambah(g, n): g.goto(A + '/audit#audit'); g.fill('#anb', n); g.click('#atb .b'); g.wait_for_selector('#i-nama')
+    beres = lambda g: (g.wait_for_timeout(1100), g.wait_for_selector('#srv', state='hidden'), g.wait_for_timeout(200))
+    def sinkron(g): g.evaluate("window.dispatchEvent(new Event('online'))"); g.wait_for_timeout(700)
+    di_server = lambda: {json.loads(f.read_text(encoding='utf-8'))['isi']['nama']: f.stem for f in (data / '_audit').glob('v*.json') if json.loads(f.read_text(encoding='utf-8'))['isi']}
+    buka = lambda g, n: (g.goto(A + '/audit#audit'), g.wait_for_timeout(200), g.click(f'#adf button:has-text("{n}")'), g.wait_for_selector('#alk button'), g.click('#alk button >> nth=0'))
+    print('--- Dua perangkat')
+    hp = alat(False)
+    cek('belum masuk: bisa dipakai, lalu diminta masuk', lambda: (tambah(hp, 'Villa Senja'), hp.wait_for_function("document.querySelector('#srvt').textContent.includes('1 perubahan menunggu')"))[1] and not (data / '_audit').exists())
+    def salah_sandi(): hp.click('#srvb'); hp.fill('#mds', 'salah-sekali'); hp.click('#mdf .b:not(.g)'); hp.wait_for_selector('#mdp:has-text("Kata sandi salah")'); hp.click('#mdb'); return True
+    cek('sandi salah disebut', salah_sandi)
+    cek('setelah masuk, tersimpan di server', lambda: (isi_sandi(hp), beres(hp))[1] and 'Villa Senja' in di_server())
+    pc = alat()
+    cek('perangkat lain melihat villa yang sama', lambda: (pc.goto(A + '/audit#audit'), pc.wait_for_selector('#adf button:has-text("Villa Senja")'))[1] is not None)
+    def dua_arah(): buka(pc, 'Villa Senja'); pc.fill('#i-lokasi', 'Senggigi'); beres(pc); sinkron(hp); buka(hp, 'Villa Senja'); return hp.input_value('#i-lokasi') == 'Senggigi'
+    cek('perubahan di PC sampai ke HP', dua_arah)
+    print('--- Server mati')
+    hp.evaluate('navigator.serviceWorker.ready'); hp.wait_for_timeout(600); matikan()
+    def mati(): hp.goto(A + '/audit#audit'); hp.wait_for_selector('#adf button:has-text("Villa Senja")'); buka(hp, 'Villa Senja'); hp.fill('#i-a-kamar', '6'); hp.wait_for_function("document.querySelector('#srvt').textContent.includes('1 perubahan aman')"); return True
+    cek('server mati: Audit tetap terbuka dan mencatat', mati)
+    cek('server mati: muat ulang, catatan masih ada', lambda: (hp.reload(), hp.wait_for_timeout(400), hp.input_value('#i-a-kamar') == '6')[-1])
+    cek('server mati: halaman Panduan Tamu menawarkan Audit', lambda: (hp.goto(A + '/'), hp.click('a[href="/audit"]'), hp.wait_for_selector('#atb, #alk button', state='attached'))[-1] is not None)
+    cek('server mati: PC mengubah villa yang sama', lambda: (pc.fill('#i-a-kamar', '9'), pc.wait_for_timeout(300), True)[-1])
+    hidup()
+    cek('server hidup lagi: diminta masuk, lalu terkirim', lambda: (sinkron(hp), isi_sandi(hp), beres(hp))[-1] and json.loads((data / '_audit' / f"{di_server()['Villa Senja']}.json").read_text(encoding='utf-8'))['isi']['a']['kamar'] == '6')
+    print('--- Bentrok')
+    def bentrok(): sinkron(pc); pc.wait_for_selector('#srvb:has-text("Masuk")'); pc.click('#srvb'); pc.fill('#mds', SANDI); pc.click('#mdf .b:not(.g)'); pc.wait_for_selector('#btr:not([hidden])'); t = pc.inner_text('#btr'); return 'di dua tempat' in t and 'perangkat lain' in t and 'tab' not in t
+    cek('dua perangkat mengubah villa yang sama: muncul pilihan', bentrok)
+    cek('selama belum dipilih, isi server tidak berubah', lambda: (sinkron(pc), json.loads((data / '_audit' / f"{di_server()['Villa Senja']}.json").read_text(encoding='utf-8'))['isi']['a']['kamar'] == '6')[-1])
+    def keduanya(): pc.click('#bt2'); beres(pc); d = di_server(); K = lambda n: json.loads((data / '_audit' / f'{d[n]}.json').read_text(encoding='utf-8'))['isi']['a']['kamar']; return K('Villa Senja') == '6' and K('Villa Senja (salinan)') == '9'
+    cek('Simpan keduanya: dua-duanya sampai di server', keduanya)
+    print('--- Hapus dan kehilangan')
+    def hapus(): buka(pc, 'salinan'); pc.goto(A + '/audit#cek'); pc.wait_for_timeout(200); pc.evaluate("document.querySelector('#dtl').open=true"); pc.click('#hapus'); pc.click('#dy'); beres(pc); sinkron(hp); hp.goto(A + '/audit#audit'); hp.wait_for_timeout(300); return list(di_server()) == ['Villa Senja'] and hp.locator('#adf li').count() == 1
+    cek('dihapus di PC: hilang juga di HP', hapus)
+    cek('data browser dibersihkan: isi kembali dari server, bukan terhapus', lambda: (hp.evaluate('localStorage.clear()'), hp.reload(), sinkron(hp), hp.wait_for_selector('#adf button:has-text("Villa Senja")'), 'Villa Senja' in di_server())[-1])
+    cek('folder server kosong: diisi lagi dari HP, HP tidak ikut kosong', lambda: (shutil.rmtree(data / '_audit'), sinkron(hp), beres(hp), 'Villa Senja' in di_server() and hp.locator('#adf li').count() == 1)[-1])
+    def halaman(): hp.goto(A + '/'); hp.wait_for_selector('#menu'); a = hp.inner_text('#menu'); hp.screenshot(path=str(tmp / 'daftar.png')); hp.click('#menu a >> nth=1'); hp.wait_for_selector('.ks'); return 'Audit' in a and hp.is_visible('.ks') and hp.evaluate('document.documentElement.scrollWidth') <= 390
+    cek('menu: pindah Panduan Tamu dan Audit', halaman)
+    if len(sys.argv) > 1: [shutil.copy(tmp / 'daftar.png', sys.argv[1]), hp.screenshot(path=sys.argv[1] + '-audit.png')]
+    cek('tidak ada galat di halaman', lambda: not er or print(er[:3]))
+print(f'\n{sum(hasil)} lulus, {len(hasil) - sum(hasil)} gagal'); sys.exit(not all(hasil))

@@ -1,4 +1,4 @@
-/* Cadangan: satu ZIP berisi isian, foto, dan catatan online tiap penginapan. Hasil susunan (contoh, jeda) tidak ikut karena bisa dibuat ulang. */
+/* Cadangan: satu ZIP berisi isian, foto, dan catatan online tiap penginapan, ditambah data audit. Hasil susunan (contoh, jeda) tidak ikut karena bisa dibuat ulang. */
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib';
 function zip(berkas) {
   const lokal = [], pusat = [], t = new Date(); let letak = 0;
@@ -14,8 +14,8 @@ function zip(berkas) {
   akhir.writeUInt32LE(0x06054b50, 0); akhir.writeUInt16LE(berkas.length, 8); akhir.writeUInt16LE(berkas.length, 10); akhir.writeUInt32LE(daftar.length, 12); akhir.writeUInt32LE(letak, 16);
   return Buffer.concat([...lokal, daftar, akhir]);
 }
-export function cadangan(data) {
-  const berkas = [];
+export function cadangan(data, lain = []) {
+  const berkas = [...lain];
   for (const { slug } of data.daftar()) {
     const f = data.folder(slug), foto = path.join(f, 'assets', 'foto');
     const nama = ['isian.json', 'online.json', ...(fs.existsSync(foto) ? fs.readdirSync(foto).map(x => `assets/foto/${x}`) : [])];

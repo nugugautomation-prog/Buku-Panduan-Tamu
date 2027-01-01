@@ -35,6 +35,7 @@ python skrip/tes/data.py
 python skrip/tes/simpan.py
 python skrip/tes/generator.py
 python skrip/tes/instalasi.py
+python skrip/tes/audit.py
 python skrip/cek-data/cek-isi.py
 ```
 

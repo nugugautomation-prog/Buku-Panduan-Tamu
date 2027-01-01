@@ -2,6 +2,7 @@
    Lingkungan: SANDI (wajib, minimal 10 huruf), DATA (folder data, di luar proyek), PORT (bawaan 8080). */
 import http from 'node:http'; import fs from 'node:fs'; import crypto from 'node:crypto'; import path from 'node:path'; import zlib from 'node:zlib'; import { fileURLToPath } from 'node:url';
 import { bukaData } from './data.mjs';
+import { bukaAudit } from './audit.mjs';
 import { lengkapiInggris } from './terjemah.mjs';
 import { buatContoh } from './contoh.mjs';
 import { cadangan } from './cadangan.mjs';
@@ -13,7 +14,7 @@ const DIR = path.dirname(fileURLToPath(import.meta.url));
 const { SANDI = '', DATA = '', PORT = '8080' } = process.env;
 if (SANDI.length < 10) { console.error('SANDI belum diisi atau terlalu pendek. Pakai minimal 10 huruf.'); process.exit(1); }
 if (!DATA) { console.error('DATA belum diisi. Tulis folder tempat menyimpan data.'); process.exit(1); }
-const data = bukaData(path.resolve(DATA)), masuk = buatMasuk(SANDI);
+const data = bukaData(path.resolve(DATA)), audit = bukaAudit(path.resolve(DATA)), masuk = buatMasuk(SANDI);
 /* Dibaca dari catatan di server saja, supaya daftar tampil cepat tanpa menghubungi Cloudflare. */
 function keadaan(f, rusak) {
   if (rusak) return 'rusak';
@@ -22,7 +23,9 @@ function keadaan(f, rusak) {
 class Tolak extends Error { constructor(status, pesan) { super(pesan); this.status = status; } }
 export const JENIS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 /* Terbuka tanpa masuk: browser mengambil manifest dan ikon tanpa kue. Tidak ada data penginapan di dalamnya. */
-const BEBAS = ['/manifest.webmanifest', '/sw.js', '/putus.html', '/ikon.svg', '/ikon-192.png', '/ikon-512.png'];
+const BEBAS = ['/manifest.webmanifest', '/sw.js', '/putus.html', '/ikon.svg', '/ikon-192.png', '/ikon-512.png', '/qrcode.js'];
+/* Menu Audit juga terbuka tanpa masuk, supaya bisa disimpan di HP dan dibuka saat server mati. Isinya hanya alatnya; datanya tetap lewat sandi. */
+const halamanAudit = () => fs.readFileSync(path.join(DIR, '..', 'alat-internal', 'index.html'), 'utf8').replace('<html lang="id">', '<html lang="id" data-server>');
 const kirim = (res, status, isi = '', jenis = 'text/plain; charset=utf-8', lain = {}) => {
   /* Teks dipadatkan supaya cepat di HP. Foto sudah padat. */
   if (isi.length > 1400 && /^text\/|json|svg/.test(jenis) && /\bgzip\b/.test(res.req.headers['accept-encoding'] || '')) { isi = zlib.gzipSync(isi); lain = { ...lain, 'content-encoding': 'gzip', vary: 'accept-encoding' }; }
@@ -52,10 +55,19 @@ async function layani(req, res) {
   if (jalur === '/masuk' && cara === 'POST') { const r = masuk.coba(req, (await isiJson(req, 2000)).sandi); return kirim(res, r.status, '', undefined, r.kue ? { 'set-cookie': r.kue } : {}); }
   if (jalur === '/' && cara === 'GET') return masuk.sah(req) ? berkas(res, path.join(DIR, 'publik', 'index.html')) : kirim(res, 200, halamanMasuk, JENIS['.html']);
   if (BEBAS.includes(jalur) && cara === 'GET') return berkas(res, path.join(DIR, 'publik', jalur.slice(1)));
+  if (jalur === '/audit' && cara === 'GET') return kirim(res, 200, halamanAudit(), JENIS['.html']);
   if (!masuk.sah(req)) throw new Tolak(401, 'Masuk dulu');
   if (jalur === '/keluar' && cara === 'POST') return kirim(res, 204, '', undefined, { 'set-cookie': masuk.keluar(req) });
-  if (['/isian.js', '/bantuan.js', '/kartu.js', '/qrcode.js', '/warna.js'].includes(jalur) && cara === 'GET') return berkas(res, path.join(DIR, 'publik', jalur.slice(1)));
-  if (jalur === '/cadangan.zip' && cara === 'GET') return kirim(res, 200, cadangan(data), 'application/zip', { 'content-disposition': `attachment; filename="cadangan-panduan-tamu-${new Date().toISOString().slice(0, 10)}.zip"` });
+  if (['/isian.js', '/bantuan.js', '/kartu.js', '/warna.js'].includes(jalur) && cara === 'GET') return berkas(res, path.join(DIR, 'publik', jalur.slice(1)));
+  if (jalur === '/cadangan.zip' && cara === 'GET') return kirim(res, 200, cadangan(data, audit.berkas()), 'application/zip', { 'content-disposition': `attachment; filename="cadangan-panduan-tamu-${new Date().toISOString().slice(0, 10)}.zip"` });
+  if (jalur === '/api-audit' && cara === 'GET') return json(res, 200, audit.semua());
+  if (bagian[0] === 'api-audit' && bagian.length === 2 && cara === 'PUT') {
+    const id = bagian[1]; if (!audit.kenal(id)) throw new Tolak(404, 'Tidak ada');
+    const { dasar, isi } = await isiJson(req); if (!Number.isInteger(dasar) || dasar < 0 || isi === undefined) throw new Tolak(400, 'Kiriman tidak lengkap');
+    const s = audit.salah(id, isi); if (s) throw new Tolak(400, s);
+    const h = audit.simpan(id, dasar, isi); if (h.rusak) throw new Tolak(422, 'Berkas audit di server rusak. Jangan ditimpa.');
+    return json(res, h.bentrok ? 409 : 200, h);
+  }
   if (jalur === '/api/penginapan') {
     if (cara === 'GET') return json(res, 200, data.daftar().map(({ rusak, ...x }) => ({ ...x, keadaan: keadaan(data.folder(x.slug), rusak) })));
     if (cara === 'POST') { const { nama } = await isiJson(req); if (typeof nama !== 'string' || !nama.trim() || nama.length > 80) throw new Tolak(400, 'Isi nama penginapan, paling banyak 80 huruf'); return json(res, 201, { slug: data.buat(nama) }); }

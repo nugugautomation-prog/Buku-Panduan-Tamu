@@ -6,7 +6,7 @@ Satu proyek induk, lalu tiap klien mendapat salinan sendiri. Ibarat cetakan kue:
 
 - Bukan SaaS dan bukan multi-tenant. Tidak ada backend atau database.
 - Produk 1 dan 2 memakai satu kode, `template/`.
-- Produk 3 terpisah di `alat-internal/` dan tidak pernah disalin ke klien.
+- Produk 3 terpisah di `alat-internal/` dan tidak pernah disalin ke klien. Aplikasi menampilkannya di `/audit`.
 - Tiap klien punya folder, repo, hosting, dan domain sendiri.
 - Perbaikan dibuat di induk, diuji, lalu dipasang ke klien satu per satu.
 

@@ -3,9 +3,23 @@
 | Dibuka di | Tempat simpan | Terlihat di perangkat lain |
 | --- | --- | --- |
 | Claude | Database halaman, di akun Anda | Ya |
-| Browser PC | `localStorage` browser itu | Tidak |
+| Berkas atau web biasa | `localStorage` browser itu | Tidak |
+| Aplikasi Panduan Tamu, `/audit` | `localStorage`, lalu home server | Ya |
 
-**Keduanya terpisah dan tidak tersinkron otomatis.** Pindahkan dengan cadangan.
+**Ketiganya terpisah dan tidak tersinkron otomatis.** Pindahkan dengan cadangan.
+
+## Di home server
+
+Tiap villa dibandingkan tiga arah: isi di perangkat ini, isi di server, dan isi terakhir yang pernah sama (`audit-villa-server`).
+
+| Keadaan | Yang terjadi |
+| --- | --- |
+| Hanya perangkat ini berubah | Dikirim ke server |
+| Hanya server berubah | Perangkat ini ikut memperbarui |
+| Dua-duanya berubah | Muncul pilihan, tidak ada yang ditimpa |
+| Dihapus di perangkat lain | Ikut terhapus, kecuali baru diubah di sini |
+| Data browser kosong | Diisi dari server |
+| Data server kosong atau mundur | Diisi lagi dari perangkat, tidak menghapus isinya |
 
 ## Dua tab di PC
 

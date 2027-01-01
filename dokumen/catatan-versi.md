@@ -1,5 +1,13 @@
 # Catatan versi
 
+## 0.17.0, 1 Januari 2027
+
+- Menu Audit bergabung dengan aplikasi Panduan Tamu di alamat `/audit`, dengan kata sandi yang sama. Datanya di `panduan-tamu-data/_audit`, terpisah dari isian tamu, jadi tidak ikut tayang.
+- Audit tetap terbuka saat home server mati (perlu alamat `https`, lihat `panduan-aplikasi.md`). Perubahan disimpan di HP, lalu dikirim setelah server hidup. Bila dua perangkat mengubah villa yang sama, muncul pilihan.
+- Alat audit baru: 4 langkah (Data, Nilai, Pesaing, Umpan), saringan awal, pilihan umpan, tawaran, dan tabel sebelum dan sesudah.
+- Unduh cadangan ikut memuat data audit.
+- `aplikasi/perbarui.sh`: memperbarui aplikasi dari server sendiri, misalnya lewat Termius.
+
 ## 0.16.0, 30 Desember 2026
 
 - Halaman isian: baris yang dihapus bisa dikembalikan dengan tombol Batalkan. Contoh satu bagian bisa disetujui sekaligus. Di atas daftar ada hitungan bagian siap dan tombol ke bagian berikutnya.

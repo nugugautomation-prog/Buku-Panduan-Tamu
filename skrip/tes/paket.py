@@ -55,7 +55,7 @@ with sync_playwright() as p:
     cek('tidak ada berkas lokal yang gagal dimuat', lambda: not any(buka(f).gagal for f in ('web', 'tamu', 'lengkap')))
     # QR: buat di alat internal, baca gambarnya, lalu buka isinya di paket Guest Directory
     g = b.new_context(viewport={'width': 390, 'height': 844}).new_page(); g.set_default_timeout(4000); g.er = []; g.gagal = []; g.on('pageerror', lambda e: g.er.append(str(e))); g.route('https://**', lambda r: r.abort()); g.on('requestfailed', lambda q: g.gagal.append(q.url) if q.url.startswith('file:') else None)
-    g.goto((R / 'alat-internal/index.html').as_uri()); g.wait_for_timeout(200); g.fill('#namabaru', 'Villa QR'); g.click('#tambah .b'); g.click('#dtl summary'); g.select_option('#e-status', 'klien'); g.click('a[href="#kartu"]'); g.fill('#web', 'villa.example'); g.fill('#kmr', '7, Laut'); g.wait_for_timeout(400)
+    g.goto((R / 'alat-internal/index.html').as_uri()); g.wait_for_timeout(200); g.fill('#namabaru', 'Villa QR'); g.click('#tambah label:has([value=cek])'); g.click('#tambah .b'); g.click('#dtl summary'); g.select_option('#e-status', 'klien'); g.click('a[href="#kartu"]'); g.fill('#web', 'villa.example'); g.fill('#kmr', '7, Laut'); g.wait_for_timeout(400)
     cek('alat internal: berkas lengkap dan tanpa error', lambda: not g.er and not g.gagal)
     def qr():
         try: import cv2, numpy

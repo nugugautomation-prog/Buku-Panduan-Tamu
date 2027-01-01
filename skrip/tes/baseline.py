@@ -69,7 +69,7 @@ with sync_playwright() as p:
     # ---- Produk 3
     c = b.new_context(viewport={'width': 390, 'height': 844}, accept_downloads=True, permissions=['clipboard-read', 'clipboard-write']); c.route('https://fonts.*/**', lambda r: r.abort())
     g = c.new_page(); g.set_default_timeout(4000); g.on('pageerror', lambda e: err.append(str(e))); g.goto(A); g.wait_for_timeout(200)
-    def tambah(n): g.fill('#namabaru', n); g.click('#tambah .b'); g.wait_for_timeout(100)
+    def tambah(n): g.fill('#namabaru', n); g.click('#tambah label:has([value=cek])'); g.click('#tambah .b'); g.wait_for_timeout(100)
     tambah('Villa Tes')
     cek('P3-01', 'Tambah calon klien', lambda: g.inner_text('#cnama') == 'Villa Tes')
     for q, j in (('maps', 'ya'), ('web', 'tidak'), ('telp', 'tidak'), ('ota', 'ya'), ('ulas', 'tidak')): g.click(f'label:has(#u-{q}-{j})')
