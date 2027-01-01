@@ -90,6 +90,17 @@ with sync_playwright() as p:
     def halaman(): hp.goto(A + '/'); hp.wait_for_selector('#menu'); a = hp.inner_text('#menu'); hp.screenshot(path=str(tmp / 'daftar.png')); hp.click('#menu a >> nth=1'); hp.wait_for_selector('.ks'); return 'Audit' in a and hp.is_visible('.ks') and hp.evaluate('document.documentElement.scrollWidth') <= 390
     cek('menu: pindah Panduan Tamu dan Audit', halaman)
     if len(sys.argv) > 1: [shutil.copy(tmp / 'daftar.png', sys.argv[1]), hp.screenshot(path=sys.argv[1] + '-audit.png')]
+    print('--- Ringkasan panduan')
+    def ringkas():
+        h = (R / 'alat-internal/index.html').read_text(encoding='utf-8'); kode = h[h.index("const PH='"):h.index('/* Saringan sebelum')] + h[h.index('const RK={'):h.index('/* ---------- PENYIMPANAN')]
+        k = json.loads(subprocess.run(['node', '-e', kode + ";console.log(JSON.stringify([Object.keys(SB).join(), Object.keys(RK).join(), RKI.every(x=>SB[x][1].includes('/id/')||SB[x][1].includes('hl=id')), Object.keys(SB).every(x=>RKI.includes(x)||SB[x][1].includes('/en-')), AU.flatMap(x=>x[1]).every(x=>SB[x.d]||['banding','amat'].includes(x.d))]))"], capture_output=True, text=True, encoding='utf-8', check=True).stdout); return k[0] == k[1] and all(k[2:])
+    cek('tiap panduan punya ringkasan dan label bahasa yang benar', ringkas)
+    def buka_ringkas():
+        hp.goto(A + '/audit#audit'); hp.wait_for_timeout(200); buka(hp, 'Villa Senja'); hp.evaluate("document.querySelectorAll('.bl').forEach(e=>e.open=true)"); hp.locator('[data-rk]:visible').first.click() if hp.locator('[data-rk]:visible').count() else (hp.click('#alk button >> nth=1'), hp.evaluate("document.querySelectorAll('.bl').forEach(e=>e.open=true)"), hp.locator('[data-rk]:visible').first.click())
+        t = hp.inner_text('#rkd'); u = hp.evaluate("(()=>{const r=document.querySelector('#rkd').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight})()")
+        if len(sys.argv) > 1: hp.screenshot(path=sys.argv[1] + '-rk.png')
+        hp.click('#rkt'); return 'Minimal 10 foto' in t and 'bahasa Indonesia' in t and u and not hp.is_visible('#rkd')
+    cek('ringkasan terbuka di aplikasi, muat di layar HP, bisa ditutup', buka_ringkas)
     print('--- Buat Panduan Tamu dan tombol ulasan')
     def status(g, s): g.goto(A + '/audit#audit'); g.wait_for_timeout(200); buka(g, 'Villa Senja'); g.goto(A + '/audit#cek'); g.wait_for_selector('#e-status', state='attached'); g.eval_on_selector('#e-status', "(e,s)=>{e.closest('details')&&(e.closest('details').open=true);e.value=s;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}", s); g.wait_for_timeout(500)
     daftar = lambda: {x['nama']: x['slug'] for x in Klien().masuk().j('GET', '/api/penginapan')[1]}

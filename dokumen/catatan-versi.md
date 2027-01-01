@@ -1,5 +1,11 @@
 # Catatan versi
 
+## 0.19.1, 1 Januari 2027
+
+- Audit: "Baca panduannya" membuka ringkasan bahasa Indonesia di dalam aplikasi, lengkap dengan cara mengubahnya. Bisa dibaca saat tidak ada internet.
+- Link resmi foto, skor halaman, dan skor ulasan diganti ke versi bahasa Indonesia. Yang masih berbahasa Inggris diberi keterangan.
+- Waktu "sekitar satu jam" untuk pesan ajakan mengulas dihapus, karena tidak tercantum di panduannya.
+
 ## 0.19.0, 1 Januari 2027
 
 - Kartu kamar: QR ketiga untuk ulasan Google, tampil bila Link ulasan Google diisi. Tanpa link, kartunya tetap seperti sebelumnya.
